@@ -135,7 +135,10 @@ Contact and profile: https://www.linkedin.com/in/ahmedshokr.`;
   });
 
   guideCancel.addEventListener('click', () => {
-    if (controller) controller.abort();
+    if (controller) {
+      controller.abort();
+      guideStatus.textContent = 'Canceling…';
+    }
   });
 
   guideForm.addEventListener('submit', async (event) => {
@@ -157,21 +160,48 @@ Contact and profile: https://www.linkedin.com/in/ahmedshokr.`;
     guideAnswer.hidden = true;
     guideStatus.textContent = 'Starting the on-device model…';
     controller = new AbortController();
+    const signal = controller.signal;
     let session;
+    let creating = true;
 
     try {
+      const availability = await model.availability(modelOptions);
+      if (signal.aborted) {
+        guideStatus.textContent = 'Canceled. No answer was generated.';
+        return;
+      }
+      if (availability === 'unavailable') {
+        ready = false;
+        guideStatus.textContent = 'On-device AI is unavailable on this device. You can still explore the prepared answers above.';
+        return;
+      }
+      if (!['available', 'downloadable', 'downloading'].includes(availability)) {
+        ready = false;
+        guideStatus.textContent = `The AI model reported an unsupported availability status: ${availability}.`;
+        return;
+      }
+      const showDownloadProgress = availability !== 'available';
       session = await model.create({
         ...modelOptions,
         initialPrompts: [{ role: 'system', content: guideContext }],
-        signal: controller.signal,
+        signal,
         monitor(monitor) {
           monitor.addEventListener('downloadprogress', (progress) => {
-            guideStatus.textContent = `Downloading the AI model: ${Math.round(progress.loaded * 100)}%.`;
+            if (showDownloadProgress && creating && !signal.aborted) {
+              guideStatus.textContent = progress.loaded >= 1
+                ? 'Loading the on-device model…'
+                : `Downloading the AI model: ${Math.round(progress.loaded * 100)}%.`;
+            }
           });
         }
       });
+      creating = false;
+      if (signal.aborted) {
+        guideStatus.textContent = 'Canceled. No answer was generated.';
+        return;
+      }
       guideStatus.textContent = 'Thinking on your device…';
-      const answer = await session.prompt(question, { signal: controller.signal });
+      const answer = await session.prompt(question, { signal });
       if (!answer.trim()) throw new Error('The model returned an empty response.');
       guideAnswer.hidden = false;
       guideAnswerLabel.textContent = 'GUIDE / AI-GENERATED RESPONSE';
@@ -180,13 +210,14 @@ Contact and profile: https://www.linkedin.com/in/ahmedshokr.`;
       guideSourceLabel.textContent = 'VIEW PROFILE';
       guideStatus.textContent = 'AI-generated response. Please verify important details.';
     } catch (error) {
-      if (error && error.name === 'AbortError') {
+      if (signal.aborted || (error && error.name === 'AbortError')) {
         guideStatus.textContent = 'Canceled. No answer was generated.';
       } else {
         console.error('On-device AI guide failed:', error);
         guideStatus.textContent = `The AI guide could not answer: ${(error && error.message) || String(error)}`;
       }
     } finally {
+      creating = false;
       try {
         if (session) session.destroy();
       } catch (error) {
@@ -195,7 +226,7 @@ Contact and profile: https://www.linkedin.com/in/ahmedshokr.`;
       }
       controller = undefined;
       guideCancel.hidden = true;
-      setControls(true);
+      setControls(ready);
       guideSuggestions.forEach((button) => { button.disabled = false; });
     }
   });

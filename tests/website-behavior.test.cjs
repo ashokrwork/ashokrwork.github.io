@@ -114,10 +114,79 @@ test('available model responds using the public context and releases its session
   assert.equal(selectors['.guide-source-label'].textContent, 'VIEW SOURCE');
 });
 
+test('cached model progress events do not claim a download on repeated questions', async () => {
+  const statuses = [];
+  let availabilityChecks = 0;
+  let selectors;
+  const model = {
+    availability: async () => { availabilityChecks++; return 'available'; },
+    create({ monitor }) {
+      let onProgress;
+      monitor({
+        addEventListener(name, callback) { onProgress = callback; }
+      });
+      return new Promise((resolve) => setImmediate(() => {
+        for (const loaded of [0, 1]) {
+          onProgress({ loaded });
+          statuses.push(selectors['.guide-status'].textContent);
+        }
+        resolve({ prompt: async () => 'A response', destroy() {} });
+      }));
+    }
+  };
+  const page = await setup(model);
+  selectors = page.selectors;
+  page.question.value = 'What does Ahmed do?';
+  await selectors['.guide-form'].fire('submit');
+  await selectors['.guide-form'].fire('submit');
+  assert.equal(availabilityChecks, 3);
+  assert.equal(statuses.length, 4);
+  assert.ok(statuses.every((status) => !/downloading/i.test(status)));
+});
+
+test('download progress is shown only until the model becomes available', async () => {
+  const statuses = [];
+  let installed = false;
+  let firstProgress;
+  let selectors;
+  const model = {
+    availability: async () => installed ? 'available' : 'downloadable',
+    create({ monitor }) {
+      let onProgress;
+      monitor({
+        addEventListener(name, callback) {
+          onProgress = callback;
+          if (!installed) firstProgress = callback;
+        }
+      });
+      return new Promise((resolve) => setImmediate(() => {
+        for (const loaded of [0.25, 1]) {
+          onProgress({ loaded });
+          statuses.push(selectors['.guide-status'].textContent);
+        }
+        installed = true;
+        resolve({ prompt: async () => 'A response', destroy() {} });
+      }));
+    }
+  };
+  const page = await setup(model);
+  selectors = page.selectors;
+  page.question.value = 'What does Ahmed do?';
+  await selectors['.guide-form'].fire('submit');
+  firstProgress({ loaded: 0.5 });
+  assert.match(selectors['.guide-status'].textContent, /AI-generated response/i);
+  await selectors['.guide-form'].fire('submit');
+  assert.match(statuses[0], /downloading.*25%/i);
+  assert.match(statuses[1], /^loading/i);
+  assert.ok(statuses.slice(2).every((status) => !/downloading/i.test(status)));
+});
+
 test('canceling a model download restores controls and reports cancellation', async () => {
+  let started = false;
   const model = {
     availability: async () => 'downloadable',
     create({ signal }) {
+      started = true;
       return new Promise((resolve, reject) => {
         signal.addEventListener('abort', () => reject(Object.assign(new Error('Canceled'), { name: 'AbortError' })));
       });
@@ -127,11 +196,52 @@ test('canceling a model download restores controls and reports cancellation', as
   question.value = 'What does Ahmed do?';
   const pending = selectors['.guide-form'].fire('submit');
   assert.equal(selectors['.guide-cancel'].hidden, false);
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(started, true);
   selectors['.guide-cancel'].fire('click');
   await pending;
   assert.match(selectors['.guide-status'].textContent, /canceled/i);
   assert.equal(selectors['.guide-submit'].disabled, false);
   assert.equal(selectors['.guide-cancel'].hidden, true);
+});
+
+test('canceling while checking availability does not start a session', async () => {
+  let checks = 0;
+  let resolveAvailability;
+  let started = false;
+  const model = {
+    availability() {
+      checks++;
+      return checks === 1 ? Promise.resolve('available') : new Promise((resolve) => { resolveAvailability = resolve; });
+    },
+    create() {
+      started = true;
+      return Promise.resolve({ prompt: async () => 'A response', destroy() {} });
+    }
+  };
+  const { selectors, question } = await setup(model);
+  question.value = 'What does Ahmed do?';
+  const pending = selectors['.guide-form'].fire('submit');
+  selectors['.guide-cancel'].fire('click');
+  resolveAvailability('available');
+  await pending;
+  assert.equal(started, false);
+  assert.match(selectors['.guide-status'].textContent, /canceled/i);
+  assert.equal(selectors['.guide-submit'].disabled, false);
+});
+
+test('model becoming unavailable disables free-form questions but leaves prepared answers usable', async () => {
+  let checks = 0;
+  const model = {
+    availability: async () => ++checks === 1 ? 'available' : 'unavailable',
+    create() { throw new Error('Must not start'); }
+  };
+  const { selectors, question, suggestions } = await setup(model);
+  question.value = 'What does Ahmed do?';
+  await selectors['.guide-form'].fire('submit');
+  assert.match(selectors['.guide-status'].textContent, /unavailable/i);
+  assert.equal(selectors['.guide-submit'].disabled, true);
+  assert.equal(suggestions[0].disabled, false);
 });
 
 test('model failures are surfaced and do not leave the form disabled', async () => {
