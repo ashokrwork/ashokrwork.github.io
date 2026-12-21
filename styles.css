@@ -262,6 +262,16 @@ footer{background:#080c18;color:#9db3c1}
 .case-link::after{content:"";position:absolute;inset:0}
 .case-link span{color:#8af5df;font-size:15px}
 .work-card:hover .case-link,.case-link:focus-visible{border-color:#8af5df;color:#8af5df}
+.case-links{display:flex;flex-wrap:wrap;gap:16px 24px}
+.case-secondary{position:relative;z-index:1}
+.case-secondary::after{content:none}
+
+.contact-intro{max-width:510px;margin:-15px 0 28px;color:#174840;font-size:15px;line-height:1.75}
+.contact-actions{display:flex;align-items:center;flex-wrap:wrap;gap:20px 30px}
+.contact-secondary{padding:10px 0;border-bottom:1px solid rgba(7,26,32,.55);color:#071a20;font-size:12px;font-weight:700}
+.contact-secondary span{margin-left:14px}
+.contact-secondary:hover{border-color:#071a20}
+.contact-actions a:focus-visible{outline:2px solid #071a20;outline-offset:4px}
 
 .guide{position:relative;overflow:hidden;background:#0a1120;color:#edf5fc}
 .guide::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 70% 55%,rgba(55,100,147,.18),transparent 48%),linear-gradient(rgba(132,182,205,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(132,182,205,.035) 1px,transparent 1px);background-size:auto,72px 72px,72px 72px;mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 85%,transparent)}
