@@ -28,7 +28,7 @@ async function setup(model) {
     '.hero', '.blueprint-controls', '.blueprint-note', '.blueprint-insight-label',
     '.hero-art', '.blueprint', '.guide-form', '.guide-submit', '.guide-cancel',
     '.guide-status', '.guide-answer', '.guide-answer-label', '.guide-answer-text',
-    '.guide-answer-source'
+    '.guide-answer-source', '.guide-source-label'
   ].map((selector) => [selector, new Element()]));
   const question = new Element();
   question.disabled = true;
@@ -77,6 +77,7 @@ test('unavailable browser exposes a clear guide status', async () => {
   suggestions[0].fire('click');
   assert.equal(selectors['.guide-answer-label'].textContent, 'GUIDE / PREPARED ANSWER');
   assert.equal(selectors['.guide-answer-text'].textContent, 'A prepared answer.');
+  assert.equal(selectors['.guide-source-label'].textContent, 'VIEW SOURCE');
 });
 
 test('available model responds using the public context and releases its session', async () => {
@@ -100,11 +101,17 @@ test('available model responds using the public context and releases its session
   await selectors['.guide-form'].fire('submit');
   assert.equal(prompted, question.value);
   assert.match(created.initialPrompts[0].content, /only the public facts/);
+  assert.match(created.initialPrompts[0].content, /Gulf Business Machines/);
+  assert.match(created.initialPrompts[0].content, /Texas McCombs/);
+  assert.match(created.initialPrompts[0].content, /LINKdotNET/);
   assert.equal(selectors['.guide-answer-text'].textContent, '<example> AI response');
   assert.equal(selectors['.guide-answer-label'].textContent, 'GUIDE / AI-GENERATED RESPONSE');
+  assert.equal(selectors['.guide-source-label'].textContent, 'VIEW PROFILE');
   assert.equal(selectors['.guide-answer'].hidden, false);
   assert.equal(destroyed, true);
   assert.equal(selectors['.guide-submit'].disabled, false);
+  suggestions[0].fire('click');
+  assert.equal(selectors['.guide-source-label'].textContent, 'VIEW SOURCE');
 });
 
 test('canceling a model download restores controls and reports cancellation', async () => {
