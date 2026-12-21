@@ -67,6 +67,16 @@ const guideSuggestions = document.querySelectorAll('.guide-suggestions button');
 
 if (guideForm && guideQuestion && guideSubmit && guideCancel && guideStatus && guideAnswer && guideAnswerLabel && guideAnswerText && guideAnswerSource && guideSourceLabel) {
   const model = globalThis.LanguageModel;
+  const markdown = typeof globalThis.markdownit === 'function'
+    ? globalThis.markdownit({ html: false, breaks: true }).disable('image')
+    : null;
+  if (markdown) {
+    const validateLink = markdown.validateLink.bind(markdown);
+    markdown.validateLink = (url) => {
+      const scheme = url.match(/^([a-z][a-z0-9+.-]*):/i);
+      return validateLink(url) && (!scheme || ['http', 'https', 'mailto'].includes(scheme[1].toLowerCase()));
+    };
+  }
   const modelOptions = {
     expectedInputs: [{ type: 'text', languages: ['en'] }],
     expectedOutputs: [{ type: 'text', languages: ['en'] }]
@@ -205,10 +215,17 @@ Contact and profile: https://www.linkedin.com/in/ahmedshokr.`;
       if (!answer.trim()) throw new Error('The model returned an empty response.');
       guideAnswer.hidden = false;
       guideAnswerLabel.textContent = 'GUIDE / AI-GENERATED RESPONSE';
-      guideAnswerText.textContent = answer;
+      if (markdown) {
+        guideAnswerText.innerHTML = markdown.render(answer);
+      } else {
+        console.error('The Markdown renderer could not be loaded.');
+        guideAnswerText.textContent = answer;
+      }
       guideAnswerSource.href = 'https://www.linkedin.com/in/ahmedshokr';
       guideSourceLabel.textContent = 'VIEW PROFILE';
-      guideStatus.textContent = 'AI-generated response. Please verify important details.';
+      guideStatus.textContent = markdown
+        ? 'AI-generated response. Please verify important details.'
+        : 'AI response shown as plain text because formatting could not load. Please verify important details.';
     } catch (error) {
       if (signal.aborted || (error && error.name === 'AbortError')) {
         guideStatus.textContent = 'Canceled. No answer was generated.';

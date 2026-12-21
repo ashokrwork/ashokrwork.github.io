@@ -293,9 +293,19 @@ footer{background:#080c18;color:#9db3c1}
 .guide-status{margin:18px 0 0;color:#adc4d0;font-size:12px;line-height:1.6}
 .guide-answer{margin-top:24px;padding:20px;border-left:2px solid #8af5df;background:rgba(138,245,223,.06)}
 .guide-answer>span{color:#8af5df;font-size:9px;font-weight:700;letter-spacing:.13em}
-.guide-answer p{margin:12px 0 16px;white-space:pre-wrap;overflow-wrap:anywhere;color:#e4f2f4;font-size:14px;line-height:1.7}
-.guide-answer a{color:#b7fff0;font-size:10px;font-weight:700;letter-spacing:.1em}
-.guide-answer a span[aria-hidden]{margin-left:8px}
+.guide-answer-text{margin:12px 0 16px;overflow-wrap:anywhere;color:#e4f2f4;font-size:14px;line-height:1.7}
+.guide-answer-text h1,.guide-answer-text h2,.guide-answer-text h3,.guide-answer-text h4,.guide-answer-text h5,.guide-answer-text h6{margin:1em 0 .4em;font:700 1.05em/1.35 Arial,Helvetica,sans-serif;letter-spacing:normal;color:#e4f2f4}
+.guide-answer-text p,.guide-answer-text ul,.guide-answer-text ol,.guide-answer-text blockquote,.guide-answer-text pre{margin:0 0 .8em}
+.guide-answer-text ul,.guide-answer-text ol{padding-left:1.5em}
+.guide-answer-text pre{overflow-x:auto;white-space:pre-wrap}
+.guide-answer-text blockquote{padding-left:1em;border-left:2px solid rgba(138,245,223,.5)}
+.guide-answer-text table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}
+.guide-answer-text th,.guide-answer-text td{padding:.35em .6em;border:1px solid rgba(157,201,218,.28);text-align:left}
+.guide-answer-text a{color:#b7fff0;text-decoration:underline}
+.guide-answer-text>:first-child{margin-top:0}
+.guide-answer-text>:last-child{margin-bottom:0}
+.guide-answer-source{color:#b7fff0;font-size:10px;font-weight:700;letter-spacing:.1em}
+.guide-answer-source span[aria-hidden]{margin-left:8px}
 @media(max-width:900px){.guide-layout{gap:6%}.guide-console{padding:22px}}
 @media(max-width:600px){
   .guide-invite{margin-top:25px}

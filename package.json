@@ -1,0 +1,11 @@
+{
+  "name": "shokr-website",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "vendor:markdown": "node -e \"const fs=require('node:fs'),path=require('node:path'),nl=String.fromCharCode(10);fs.mkdirSync('vendor',{recursive:true});fs.copyFileSync(path.join('node_modules','markdown-it','dist','browser','markdown-it.umd.min.js'),path.join('vendor','markdown-it.min.js'));fs.copyFileSync(path.join('node_modules','markdown-it','LICENSE'),path.join('vendor','markdown-it.LICENSE'));const deps=[['entities','LICENSE'],['linkify-it','LICENSE'],['mdurl','LICENSE'],['punycode.js','LICENSE-MIT.txt'],['uc.micro','LICENSE.txt']];fs.writeFileSync(path.join('vendor','dependencies.LICENSES.txt'),deps.map(([name,file])=>name+nl+fs.readFileSync(path.join('node_modules',name,file),'utf8')).join(nl+nl));\""
+  },
+  "devDependencies": {
+    "markdown-it": "15.2.0"
+  }
+}

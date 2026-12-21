@@ -5,6 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'script.js'), 'utf8');
+const markdownit = require('../vendor/markdown-it.min.js');
 
 class Element {
   constructor(dataset = {}) {
@@ -17,13 +18,17 @@ class Element {
     this.textContent = '';
     this.value = '';
   }
+  get textContent() { return this._textContent; }
+  set textContent(value) { this._textContent = value; this._innerHTML = ''; }
+  get innerHTML() { return this._innerHTML; }
+  set innerHTML(value) { this._innerHTML = value; this._textContent = ''; }
   addEventListener(name, callback) { this.events[name] = callback; }
   setAttribute(name, value) { this.attributes[name] = value; }
   focus() { this.focused = true; }
   fire(name, event = {}) { return this.events[name]({ preventDefault() {}, ...event }); }
 }
 
-async function setup(model) {
+async function setup(model, markdownParser = markdownit) {
   const selectors = Object.fromEntries([
     '.hero', '.blueprint-controls', '.blueprint-note', '.blueprint-insight-label',
     '.hero-art', '.blueprint', '.guide-form', '.guide-submit', '.guide-cancel',
@@ -52,6 +57,7 @@ async function setup(model) {
     document,
     window: { matchMedia: () => ({ matches: false, addEventListener() {} }) },
     LanguageModel: model,
+    markdownit: markdownParser,
     AbortController,
     console: { error() {} }
   };
@@ -104,7 +110,7 @@ test('available model responds using the public context and releases its session
   assert.match(created.initialPrompts[0].content, /Gulf Business Machines/);
   assert.match(created.initialPrompts[0].content, /Texas McCombs/);
   assert.match(created.initialPrompts[0].content, /LINKdotNET/);
-  assert.equal(selectors['.guide-answer-text'].textContent, '<example> AI response');
+  assert.match(selectors['.guide-answer-text'].innerHTML, /&lt;example&gt; AI response/);
   assert.equal(selectors['.guide-answer-label'].textContent, 'GUIDE / AI-GENERATED RESPONSE');
   assert.equal(selectors['.guide-source-label'].textContent, 'VIEW PROFILE');
   assert.equal(selectors['.guide-answer'].hidden, false);
@@ -112,6 +118,42 @@ test('available model responds using the public context and releases its session
   assert.equal(selectors['.guide-submit'].disabled, false);
   suggestions[0].fire('click');
   assert.equal(selectors['.guide-source-label'].textContent, 'VIEW SOURCE');
+});
+
+test('AI Markdown renders as structured HTML without activating untrusted content', async () => {
+  const model = {
+    availability: async () => 'available',
+    create: async () => ({
+      prompt: async () => '# Career\n\n**Data** and *AI*\n\n- First\n- Second\n\n1. One\n2. Two\n\n[Profile](https://example.com)\n\n<script>alert(1)</script>\n\n![tracker](https://example.com/pixel)\n\n[bad](javascript:alert(1))\n\n[data](data:image/png;base64,AAAA)',
+      destroy() {}
+    })
+  };
+  const { selectors, question, suggestions } = await setup(model);
+  question.value = 'Tell me about Ahmed';
+  await selectors['.guide-form'].fire('submit');
+  const html = selectors['.guide-answer-text'].innerHTML;
+  assert.match(html, /<h1>Career<\/h1>/);
+  assert.match(html, /<strong>Data<\/strong> and <em>AI<\/em>/);
+  assert.match(html, /<ul>[\s\S]*<li>First<\/li>[\s\S]*<li>Second<\/li>[\s\S]*<\/ul>/);
+  assert.match(html, /<ol>[\s\S]*<li>One<\/li>[\s\S]*<li>Two<\/li>[\s\S]*<\/ol>/);
+  assert.match(html, /<a href="https:\/\/example\.com">Profile<\/a>/);
+  assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+  assert.doesNotMatch(html, /<script|<img|href="(?:javascript|data):/i);
+  suggestions[0].fire('click');
+  assert.equal(selectors['.guide-answer-text'].textContent, 'A prepared answer.');
+  assert.equal(selectors['.guide-answer-text'].innerHTML, '');
+});
+
+test('missing Markdown parser reports that the response is plain text', async () => {
+  const model = {
+    availability: async () => 'available',
+    create: async () => ({ prompt: async () => '**Plain text**', destroy() {} })
+  };
+  const { selectors, question } = await setup(model, null);
+  question.value = 'Tell me about Ahmed';
+  await selectors['.guide-form'].fire('submit');
+  assert.equal(selectors['.guide-answer-text'].textContent, '**Plain text**');
+  assert.match(selectors['.guide-status'].textContent, /plain text.*formatting could not load/i);
 });
 
 test('cached model progress events do not claim a download on repeated questions', async () => {
