@@ -321,3 +321,25 @@ test('whitespace-only questions show an actionable message', async () => {
   assert.match(selectors['.guide-status'].textContent, /enter a question/i);
   assert.equal(question.focused, true);
 });
+
+test('English site exposes the new sections and a working Arabic page link', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  assert.match(html, /id="services"/);
+  assert.match(html, /id="insights"/);
+  assert.equal((html.match(/class="service-card"/g) || []).length, 3);
+  assert.equal((html.match(/class="insight-card"/g) || []).length, 2);
+  assert.equal((html.match(/class="case-diagram"/g) || []).length, 3);
+  assert.match(html, /href="ar\/index\.html"[^>]*hreflang="ar"/);
+  assert.ok(fs.existsSync(path.join(__dirname, '..', 'ar', 'index.html')));
+});
+
+test('Arabic page supports RTL, links back, and identifies the English-only guide', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'ar', 'index.html'), 'utf8');
+  assert.match(html, /<html lang="ar" dir="rtl">/);
+  assert.match(html, /href="\.\.\/index\.html"[^>]*hreflang="en"/);
+  assert.match(html, /href="\.\.\/index\.html#guide"[^>]*>[^<]*<span[^>]*>.*?<\/span>[^<]*باللغة الإنجليزية فقط/s);
+  for (const id of ['services', 'work', 'insights', 'story', 'contact']) {
+    assert.match(html, new RegExp(`id="${id}"`));
+  }
+  assert.equal((html.match(/class="case-diagram"/g) || []).length, 3);
+});
