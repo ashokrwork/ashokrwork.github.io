@@ -1,0 +1,26 @@
+/*
+!/.gitignore
+!/CNAME
+!/index.html
+!/styles.css
+!/script.js
+!/guide.js
+!/me.png
+!/portrait.webp
+!/portrait-thumb.webp
+!/social-preview.png
+!/social-preview-v2.png
+!/package.json
+!/package-lock.json
+!/playwright.config.cjs
+!/ar/
+!/browser/
+!/tests/
+!/vendor/
+!/.github/
+
+# Sensitive documents and local credentials must not be published.
+*.pdf
+.env
+.env.*
+personal-brand-knowledge.md

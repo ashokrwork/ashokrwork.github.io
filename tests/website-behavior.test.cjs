@@ -4,7 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const source = fs.readFileSync(path.join(__dirname, '..', 'script.js'), 'utf8');
+const source = ['script.js', 'guide.js']
+  .map((file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8'))
+  .join('\n');
 const markdownit = require('../vendor/markdown-it.min.js');
 
 class Element {
@@ -112,7 +114,7 @@ test('available model responds using the public context and releases its session
   assert.match(created.initialPrompts[0].content, /LINKdotNET/);
   assert.match(selectors['.guide-answer-text'].innerHTML, /&lt;example&gt; AI response/);
   assert.equal(selectors['.guide-answer-label'].textContent, 'GUIDE / AI-GENERATED RESPONSE');
-  assert.equal(selectors['.guide-source-label'].textContent, 'VIEW PROFILE');
+  assert.equal(selectors['.guide-source-label'].textContent, 'VIEW PROFILE (NOT A CITATION)');
   assert.equal(selectors['.guide-answer'].hidden, false);
   assert.equal(destroyed, true);
   assert.equal(selectors['.guide-submit'].disabled, false);
@@ -124,7 +126,7 @@ test('AI Markdown renders as structured HTML without activating untrusted conten
   const model = {
     availability: async () => 'available',
     create: async () => ({
-      prompt: async () => '# Career\n\n**Data** and *AI*\n\n- First\n- Second\n\n1. One\n2. Two\n\n[Profile](https://example.com)\n\n<script>alert(1)</script>\n\n![tracker](https://example.com/pixel)\n\n[bad](javascript:alert(1))\n\n[data](data:image/png;base64,AAAA)',
+      prompt: async () => '# Career\n\n**Data** and *AI*\n\n- First\n- Second\n\n1. One\n2. Two\n\n[Profile](https://www.linkedin.com/in/ahmedshokr)\n\n[Unverified](https://example.com)\n\n<script>alert(1)</script>\n\n![tracker](https://example.com/pixel)\n\n[bad](javascript:alert(1))\n\n[data](data:image/png;base64,AAAA)',
       destroy() {}
     })
   };
@@ -136,7 +138,8 @@ test('AI Markdown renders as structured HTML without activating untrusted conten
   assert.match(html, /<strong>Data<\/strong> and <em>AI<\/em>/);
   assert.match(html, /<ul>[\s\S]*<li>First<\/li>[\s\S]*<li>Second<\/li>[\s\S]*<\/ul>/);
   assert.match(html, /<ol>[\s\S]*<li>One<\/li>[\s\S]*<li>Two<\/li>[\s\S]*<\/ol>/);
-  assert.match(html, /<a href="https:\/\/example\.com">Profile<\/a>/);
+  assert.match(html, /<a href="https:\/\/www\.linkedin\.com\/in\/ahmedshokr">Profile<\/a>/);
+  assert.doesNotMatch(html, /href="https:\/\/example\.com"/);
   assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
   assert.doesNotMatch(html, /<script|<img|href="(?:javascript|data):/i);
   suggestions[0].fire('click');
