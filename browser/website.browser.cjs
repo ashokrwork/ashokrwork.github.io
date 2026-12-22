@@ -51,6 +51,28 @@ test('both language pages retain the same public story sources', async ({ page }
   expect(await sources()).toEqual(english);
 });
 
+test('both language pages reference loadable favicons', async ({ page, request }) => {
+  for (const route of ['/', '/ar/']) {
+    await page.goto(route);
+    for (const [type, pathname] of [['image/svg+xml', '/favicon.svg'], [null, '/favicon.ico']]) {
+      const icon = page.locator(type ? `link[rel="icon"][type="${type}"]` : 'link[rel="icon"][href$=".ico"]');
+      const url = await icon.evaluate((link) => link.href);
+      expect(new URL(url).pathname).toBe(pathname);
+      const response = await request.get(url);
+      expect(response.ok()).toBe(true);
+      expect(response.headers()['content-type']).toContain(type || 'image/x-icon');
+      const dimensions = await page.evaluate((src) => new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve([image.naturalWidth, image.naturalHeight]);
+        image.onerror = () => reject(new Error(`Unable to load ${src}`));
+        image.src = src;
+      }), url);
+      expect(dimensions[0]).toBeGreaterThan(0);
+      expect(dimensions[1]).toBe(dimensions[0]);
+    }
+  }
+});
+
 test('prepared answers work without an on-device model', async ({ page }) => {
   await page.addInitScript(() => { Object.defineProperty(globalThis, 'LanguageModel', { value: undefined }); });
   await page.goto('/');
