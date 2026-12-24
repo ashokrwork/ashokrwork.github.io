@@ -1,0 +1,37 @@
+Architectural material textures from Poly Haven, licensed CC0 1.0:
+
+Wood Floor Deck, by Dimitrios Savva
+https://polyhaven.com/a/wood_floor_deck
+Files: wood-floor.jpg (diffuse), wood-floor-normal.jpg (OpenGL normal)
+
+Plastered Wall, by Amal Kumar
+https://polyhaven.com/a/plastered_wall
+File: plaster.jpg (diffuse)
+
+Dirty Carpet, by Rohit Seervi
+https://polyhaven.com/a/dirty_carpet
+Files: rug.jpg (diffuse), rug-normal.jpg (OpenGL normal)
+
+Modern Buildings Night, by Greg Zaal
+https://polyhaven.com/a/modern_buildings_night
+File: window-view.jpg (resized, tonemapped panorama)
+
+Modern Arm Chair 01, by Vibrant Nordic
+https://polyhaven.com/a/modern_arm_chair_01
+
+Desk Lamp Arm 01, by Yann Kervran and Kuutti Siitonen
+https://polyhaven.com/a/desk_lamp_arm_01
+
+Sofa 01, by Kirill Sannikov
+https://polyhaven.com/a/Sofa_01
+
+Potted Plant 02, by Rico Cilliers
+https://polyhaven.com/a/potted_plant_02
+
+Modern Coffee Table 01, by Amin
+https://polyhaven.com/a/modern_coffee_table_01
+
+https://polyhaven.com/license
+
+Office Desk Chair, by Mint, licensed CC0 1.0:
+https://mint.gg/free-3d-models/office-desk-chair

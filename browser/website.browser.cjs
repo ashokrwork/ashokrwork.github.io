@@ -43,6 +43,35 @@ test('English and Arabic pages navigate and render at mobile and desktop widths'
   }
 });
 
+test('the office banner works on both language pages at desktop and mobile widths', async ({ page }) => {
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const route of ['/', '/ar/']) {
+      await page.goto(route);
+      const banner = page.locator('.experience-invite');
+      await expect(banner).toBeVisible();
+      await expect(banner).toHaveAttribute('href', route === '/' ? 'experience.html' : '../experience.html');
+      if (route === '/ar/') await expect(banner).toContainText('باللغة الإنجليزية');
+      const layout = await banner.evaluate((element) => {
+        const bannerRect = element.getBoundingClientRect();
+        const headerRect = document.querySelector('.site-header').getBoundingClientRect();
+        return { top: bannerRect.top, bottom: bannerRect.bottom, headerTop: headerRect.top, scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth };
+      });
+      expect(layout.top).toBe(0);
+      expect(layout.headerTop).toBeGreaterThanOrEqual(layout.bottom);
+      expect(layout.scrollWidth).toBe(layout.clientWidth);
+      await page.locator('.skip-link').focus();
+      await page.keyboard.press('Tab');
+      await expect(banner).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(/\/experience\.html$/);
+      await expect(page.getByRole('heading', { name: 'Step inside my world.' })).toBeVisible();
+      await page.getByRole('link', { name: 'Traditional site', exact: true }).click();
+      await expect(page).toHaveURL(/\/index\.html$/);
+    }
+  }
+});
+
 test('both language pages retain the same public story sources', async ({ page }) => {
   const sources = async () => page.locator('#work a.case-link').evaluateAll((links) => links.map((link) => link.href).sort());
   await page.goto('/');

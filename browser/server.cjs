@@ -11,6 +11,19 @@ const files = new Map([
   ['/styles.css', ['styles.css', 'text/css; charset=utf-8']],
   ['/script.js', ['script.js', 'text/javascript; charset=utf-8']],
   ['/guide.js', ['guide.js', 'text/javascript; charset=utf-8']],
+  ['/experience.html', ['experience.html', 'text/html; charset=utf-8']],
+  ['/experience.css', ['experience.css', 'text/css; charset=utf-8']],
+  ['/experience.js', ['experience.js', 'text/javascript; charset=utf-8']],
+  ['/vendor/three.min.js', ['vendor/three.min.js', 'text/javascript; charset=utf-8']],
+  ['/vendor/GLTFLoader.js', ['vendor/GLTFLoader.js', 'text/javascript; charset=utf-8']],
+  ['/office-assets/wood-floor.jpg', ['office-assets/wood-floor.jpg', 'image/jpeg']],
+  ['/office-assets/wood-floor-normal.jpg', ['office-assets/wood-floor-normal.jpg', 'image/jpeg']],
+  ['/office-assets/plaster.jpg', ['office-assets/plaster.jpg', 'image/jpeg']],
+  ['/office-assets/window-view.jpg', ['office-assets/window-view.jpg', 'image/jpeg']],
+  ['/office-assets/rug.jpg', ['office-assets/rug.jpg', 'image/jpeg']],
+  ['/office-assets/rug-normal.jpg', ['office-assets/rug-normal.jpg', 'image/jpeg']],
+  ['/office-assets/office-chair/model.glb', ['office-assets/office-chair/model.glb', 'model/gltf-binary']],
+  ['/office-assets/avatar/model.glb', ['office-assets/avatar/model.glb', 'model/gltf-binary']],
   ['/favicon.svg', ['favicon.svg', 'image/svg+xml']],
   ['/favicon.ico', ['favicon.ico', 'image/x-icon']],
   ['/vendor/markdown-it.min.js', ['vendor/markdown-it.min.js', 'text/javascript; charset=utf-8']],
@@ -20,7 +33,10 @@ const files = new Map([
 ]);
 
 http.createServer(async (req, res) => {
-  const file = files.get(new URL(req.url, 'http://localhost').pathname);
+  const pathname = new URL(req.url, 'http://localhost').pathname;
+  const modelAsset = /^\/office-assets\/(?:modern_arm_chair_01|desk_lamp_arm_01|Sofa_01|potted_plant_02|modern_coffee_table_01)\/(?:textures\/)?[a-zA-Z0-9_.-]+\.(gltf|bin|jpg)$/.exec(pathname);
+  const modelTypes = { gltf: 'model/gltf+json', bin: 'application/octet-stream', jpg: 'image/jpeg' };
+  const file = files.get(pathname) || (modelAsset && [pathname.slice(1), modelTypes[modelAsset[1]]]);
   if (!file) {
     res.writeHead(404).end('Not found');
     return;

@@ -1,0 +1,137 @@
+const { test, expect } = require('@playwright/test');
+
+test('office destinations and scene markers open details and return to the office', async ({ page }) => {
+  await page.goto('/experience.html');
+  await expect(page.locator('#scene-status')).toContainText('3D OFFICE');
+  await expect(page.locator('#avatar-note')).toBeHidden();
+  for (const [key, title] of [
+    ['about', 'The human behind the work.'],
+    ['career', 'A career in motion.'],
+    ['education', 'Always learning.'],
+    ['skills', 'Connecting the dots.'],
+    ['work', 'Ideas with intent.']
+  ]) {
+    const button = page.locator(`[data-destination="${key}"]`);
+    await button.click();
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#detail-title')).toHaveText(title);
+    if (key === 'about') await expect(page.locator('#detail-portrait')).toBeVisible();
+    else await expect(page.locator('#detail-portrait')).toBeHidden();
+    await expect(page.locator('#detail-title')).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#detail')).toBeHidden();
+    await expect(button).toBeFocused();
+  }
+  await page.locator('.marker', { hasText: 'SKILLS + AI' }).click();
+  await expect(page.locator('#detail-title')).toHaveText('Connecting the dots.');
+  await page.getByRole('button', { name: 'Back to office', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Step inside my world.' })).toBeVisible();
+  await page.getByRole('link', { name: 'Traditional site', exact: true }).click();
+  await expect(page).toHaveURL(/\/index\.html$/);
+  await expect(page.locator('.experience-invite')).toHaveAttribute('href', 'experience.html');
+});
+
+test('office navigation remains available if the avatar cannot load', async ({ page }) => {
+  await page.route('**/office-assets/avatar/model.glb', (route) => route.abort());
+  await page.goto('/experience.html');
+  await expect(page.locator('#avatar-note')).toContainText('Avatar unavailable');
+  await page.getByRole('button', { name: /the person/i }).click();
+  await expect(page.getByRole('heading', { name: 'The human behind the work.' })).toBeVisible();
+});
+
+test('destination details include portfolio context and source links', async ({ page }) => {
+  await page.goto('/experience.html');
+  await page.locator('[data-destination="career"]').click();
+  await expect(page.locator('#detail-list li')).toHaveCount(7);
+  await expect(page.locator('#detail-list')).toContainText('Kuwait Finance House');
+  await page.locator('#detail').evaluate((detail) => { detail.scrollTop = detail.scrollHeight; });
+  await page.locator('[data-destination="work"]').click();
+  await expect(page.locator('#detail-list li')).toHaveCount(3);
+  await expect(page.getByRole('link', { name: /Read the enterprise AI article/ })).toHaveAttribute('href', /linkedin\.com\/pulse/);
+  expect(await page.locator('#detail').evaluate((detail) => detail.scrollTop)).toBe(0);
+  await page.locator('[data-destination="education"]').click();
+  await expect(page.locator('#detail-list')).toContainText('Mansoura University');
+});
+
+test('the loaded avatar can be selected in the scene', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/experience.html');
+  await expect(page.locator('#avatar-note')).toBeHidden();
+  const hit = await page.evaluate(() => {
+    const original = THREE.Raycaster.prototype.intersectObjects;
+    let found = false;
+    let point = null;
+    THREE.Raycaster.prototype.intersectObjects = function(...args) {
+      const result = original.apply(this, args);
+      let node = result[0] && result[0].object;
+      while (node && node.name !== 'AvatarRoot') node = node.parent;
+      if (node) found = true;
+      return result;
+    };
+    const scene = document.getElementById('scene');
+    for (let y = 350; y < 680 && !found; y += 12) {
+      for (let x = 620; x < 1000 && !found; x += 12) {
+        scene.dispatchEvent(new PointerEvent('pointermove', { clientX: x, clientY: y, pointerType: 'mouse' }));
+        if (found) point = { x, y };
+      }
+    }
+    THREE.Raycaster.prototype.intersectObjects = original;
+    return point;
+  });
+  expect(hit).not.toBeNull();
+  await page.mouse.click(hit.x, hit.y);
+  await expect(page.getByRole('heading', { name: 'The human behind the work.' })).toBeVisible();
+});
+
+test('office content remains available when WebGL is unavailable', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+      return type.includes('webgl') ? null : original.call(this, type, ...args);
+    };
+  });
+  await page.goto('/experience.html');
+  await expect(page.locator('#scene-status')).toContainText('3D view unavailable');
+  await page.getByRole('button', { name: /education/i }).click();
+  await expect(page.getByRole('heading', { name: 'Always learning.' })).toBeVisible();
+});
+
+test('office navigation fits a narrow screen with reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/experience.html');
+  expect(await page.locator('html').evaluate((element) => element.scrollWidth)).toBe(320);
+  await page.getByRole('button', { name: /skills/i }).click();
+  await expect(page.getByRole('heading', { name: 'Connecting the dots.' })).toBeVisible();
+  await page.getByRole('button', { name: 'Back to office', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Step inside my world.' })).toBeVisible();
+  await page.getByRole('button', { name: /the person/i }).click();
+  await page.locator('#detail').evaluate((detail) => { detail.scrollTop = detail.scrollHeight; });
+  await page.getByRole('button', { name: 'Back to office', exact: true }).click();
+  await expect(page.locator('#detail')).toBeHidden();
+});
+
+test('detailed office materials and furniture load without errors', async ({ page }) => {
+  const failures = [];
+  page.on('requestfailed', (request) => failures.push(request.url()));
+  await page.goto('/experience.html');
+  await expect.poll(async () => page.evaluate(() => performance.getEntriesByType('resource')
+    .filter((entry) => entry.name.includes('/office-assets/') && entry.responseEnd > 0).length)).toBeGreaterThanOrEqual(18);
+  const resources = await page.evaluate(() => performance.getEntriesByType('resource').map((entry) => entry.name));
+  expect(resources.some((url) => url.includes('/office-assets/potted_plant_02/model.gltf'))).toBe(true);
+  expect(resources.some((url) => url.includes('/office-assets/window-view.jpg'))).toBe(true);
+  expect(resources.some((url) => url.includes('/office-assets/office-chair/model.glb'))).toBe(true);
+  expect(resources.some((url) => url.includes('/office-assets/modern_coffee_table_01/model.gltf'))).toBe(true);
+  expect(resources.some((url) => url.includes('/office-assets/rug.jpg'))).toBe(true);
+  expect(failures).toEqual([]);
+  await expect(page.locator('#scene-status')).toContainText('3D OFFICE');
+});
+
+test('office navigation remains available if a furniture model fails', async ({ page }) => {
+  await page.route('**/office-assets/Sofa_01/model.gltf', (route) => route.abort());
+  await page.goto('/experience.html');
+  await expect(page.locator('#scene-status')).toContainText('Some furniture could not load');
+  await page.getByRole('button', { name: /career/i }).click();
+  await expect(page.getByRole('heading', { name: 'A career in motion.' })).toBeVisible();
+});

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d19">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; connect-src 'self' blob:; form-action 'none'">
+  <meta name="description" content="Explore Ahmed Shokr's career, skills, education and work in an interactive 3D office.">
+  <title>Ahmed Shokr — The Interactive Office</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="experience.css?v=5">
+  <script src="vendor/three.min.js" defer></script>
+  <script src="vendor/GLTFLoader.js" defer></script>
+  <script src="experience.js?v=11" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#explore">Skip to explore menu</a>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Ahmed Shokr, traditional website"><span class="brand-icon">A<span>S</span></span><span>AHMED<br>SHOKR<span class="mint">.</span></span></a>
+    <span class="topbar-title">THE INTERACTIVE OFFICE <span>/ EXPERIMENT 01</span></span>
+    <a class="classic-link" href="index.html"><span aria-hidden="true">←</span> <span>Traditional site</span></a>
+  </header>
+
+  <main>
+    <div class="scene-wrap">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="scene-vignette" aria-hidden="true"></div>
+      <div id="markers" class="markers" aria-hidden="true"></div>
+    </div>
+
+    <section class="intro" id="scene-intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="live-dot"></span> A DIFFERENT WAY TO EXPLORE</p>
+      <h1 id="page-title">Step inside<br><em>my world.</em></h1>
+      <p>An interactive space for the ideas, experiences and people behind the work.</p>
+      <p class="hint"><span aria-hidden="true">✳</span> Choose a destination below or select an object in the office.</p>
+    </section>
+
+    <aside class="detail" id="detail" aria-labelledby="detail-title" hidden>
+      <button class="detail-close" type="button" aria-label="Back to office">×</button>
+      <p class="detail-index" id="detail-index"></p>
+      <img class="detail-portrait" id="detail-portrait" src="portrait-thumb.webp" width="72" height="72" alt="Ahmed Shokr" hidden>
+      <h2 id="detail-title" tabindex="-1"></h2>
+      <p class="detail-description" id="detail-description"></p>
+      <ul class="detail-list" id="detail-list"></ul>
+      <a class="detail-link" id="detail-link" href="index.html">Explore more <span aria-hidden="true">↗</span></a>
+      <button class="back-button" type="button"><span aria-hidden="true">←</span> Back to the office</button>
+    </aside>
+
+    <nav class="explore" id="explore" aria-label="Explore the office">
+      <div class="explore-heading"><span>EXPLORE THE SPACE</span><span>SELECT A DESTINATION <span aria-hidden="true">↗</span></span></div>
+      <div class="destinations">
+        <button type="button" data-destination="about" aria-pressed="false"><span>01</span> The person</button>
+        <button type="button" data-destination="career" aria-pressed="false"><span>02</span> Career</button>
+        <button type="button" data-destination="education" aria-pressed="false"><span>03</span> Education</button>
+        <button type="button" data-destination="skills" aria-pressed="false"><span>04</span> Skills</button>
+        <button type="button" data-destination="work" aria-pressed="false"><span>05</span> Selected work</button>
+      </div>
+    </nav>
+    <p class="scene-status" id="scene-status" role="status">Loading the office…</p>
+    <p class="avatar-note" id="avatar-note">Loading the 3D avatar…</p>
+  </main>
+  <noscript><div class="no-script">The interactive office needs JavaScript. <a href="index.html">Explore the traditional site instead.</a></div></noscript>
+</body>
+</html>
