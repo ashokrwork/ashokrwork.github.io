@@ -21,6 +21,13 @@ main{position:relative;min-height:calc(100vh - 86px);min-height:calc(100dvh - 86
 #scene[hidden]{display:none}
 .scene-vignette{pointer-events:none;background:linear-gradient(90deg,rgba(5,12,22,.72),rgba(5,12,22,.08) 48%,rgba(5,12,22,.03)),linear-gradient(0deg,rgba(5,12,22,.83),transparent 25%,transparent 80%,rgba(5,12,22,.12))}
 .markers{pointer-events:none}
+.scene-loading{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:radial-gradient(ellipse at 60% 50%,#1d3345 0,#0e1c2b 40%,#080d19 78%);color:#b5e5dd;font-size:10px;font-weight:700;letter-spacing:.16em;pointer-events:none}
+.scene-loading[hidden]{display:none}
+.loading-ring{width:44px;height:44px;border:1px solid rgba(138,245,223,.22);border-top-color:#8af5df;border-radius:50%}
+.scene-wrap.is-loading .markers{visibility:hidden}
+.scene-wrap.is-loading #scene{pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.loading-ring{animation:loading-spin 1s linear infinite}}
+@keyframes loading-spin{to{transform:rotate(360deg)}}
 .marker{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;padding:8px;border:0;background:transparent;white-space:nowrap;transform:translate(-50%,-50%);color:#effffa;font-size:10px;font-weight:700;letter-spacing:.08em;text-shadow:0 2px 8px #000;opacity:.92;pointer-events:auto;cursor:pointer}
 .marker:hover{color:#9dffea;opacity:1}
 .marker::before{content:"";width:9px;height:9px;border-radius:50%;background:#c1fff2;box-shadow:0 0 0 5px rgba(138,245,223,.2),0 0 18px #8af5df}

@@ -69,6 +69,7 @@ const destinations = {
 
 const canvas = document.getElementById('scene');
 const sceneWrap = document.querySelector('.scene-wrap');
+const sceneLoading = document.getElementById('scene-loading');
 const status = document.getElementById('scene-status');
 const intro = document.getElementById('scene-intro');
 const detail = document.getElementById('detail');
@@ -184,7 +185,8 @@ function createOffice(THREE) {
   const mint = material(0x84ffdf, { emissive: 0x2aaf99, emissiveIntensity: 0.9 });
   const violet = material(0x9a9cff, { emissive: 0x5953d3, emissiveIntensity: 0.9 });
   const glass = new THREE.MeshStandardMaterial({ color: 0x5ccbbf, emissive: 0x174f50, emissiveIntensity: 0.7, metalness: 0.2, roughness: 0.25, transparent: true, opacity: 0.55, side: THREE.DoubleSide });
-  const textureLoader = new THREE.TextureLoader();
+  const loadingManager = new THREE.LoadingManager();
+  const textureLoader = new THREE.TextureLoader(loadingManager);
   function loadTexture(path, repeatX, repeatY, colorTexture = false) {
     const texture = textureLoader.load(path, undefined, undefined, () => {
       status.textContent = 'Some office materials could not load; navigation remains available.';
@@ -394,7 +396,7 @@ function createOffice(THREE) {
   }
 
   function addFurniture(name, position, maxSize, rotation, replace, file = 'model.gltf', parent = scene) {
-    const loader = new THREE.GLTFLoader();
+    const loader = new THREE.GLTFLoader(loadingManager);
     loader.load(`office-assets/${name}/${file}`, (gltf) => {
       const object = gltf.scene;
       const bounds = new THREE.Box3().setFromObject(object);
@@ -499,7 +501,7 @@ function createOffice(THREE) {
     sphere(avatarFallback, 0.13, charcoal, side * 0.17, 0.08, 0.07).scale.set(0.85, 0.55, 1.5);
   }
   if (THREE.GLTFLoader && location.protocol !== 'file:') {
-    new THREE.GLTFLoader().load('office-assets/avatar/model.glb', (gltf) => {
+    new THREE.GLTFLoader(loadingManager).load('office-assets/avatar/model.glb', (gltf) => {
       const avatar = gltf.scene;
       avatar.updateMatrixWorld(true);
       const leftArm = avatar.getObjectByName('LeftArm');
@@ -575,6 +577,12 @@ function createOffice(THREE) {
   resize();
   let lastTime = 0;
   let frame;
+  let assetsReady = false;
+  loadingManager.onLoad = () => {
+    if (!sceneWrap.classList.contains('is-loading')) return;
+    assetsReady = true;
+    render(performance.now());
+  };
   function render(time) {
     const delta = Math.min((time - (lastTime || time)) / 1000, 0.05);
     lastTime = time;
@@ -602,12 +610,19 @@ function createOffice(THREE) {
       anchor.marker.style.left = `${left}%`;
       anchor.marker.style.top = `${top}%`;
     });
-    frame = window.requestAnimationFrame(render);
+    if (sceneWrap.classList.contains('is-loading')) {
+      sceneLoading.hidden = true;
+      sceneWrap.classList.remove('is-loading');
+      if (status.textContent === 'Loading the office…') {
+        status.textContent = '3D OFFICE / SELECT AN OBJECT OR DESTINATION';
+      }
+    }
+    if (!document.hidden) frame = window.requestAnimationFrame(render);
   }
   function visibilityChanged() {
     if (document.hidden) {
       window.cancelAnimationFrame(frame);
-    } else {
+    } else if (assetsReady) {
       lastTime = 0;
       frame = window.requestAnimationFrame(render);
     }
@@ -617,13 +632,14 @@ function createOffice(THREE) {
     document.removeEventListener('visibilitychange', visibilityChanged);
     markers.replaceChildren();
     canvas.hidden = true;
+    sceneLoading.hidden = true;
+    sceneWrap.classList.remove('is-loading');
     avatarNote.hidden = true;
     sceneController = null;
     status.textContent = '3D view interrupted. Use the destinations below to explore.';
     console.error('The interactive office lost its WebGL context.');
   });
   document.addEventListener('visibilitychange', visibilityChanged);
-  frame = window.requestAnimationFrame(render);
   return {
     focus(key) {
       destinationPosition = anchors[key].position.clone();
@@ -640,12 +656,14 @@ function createOffice(THREE) {
 try {
   if (!window.THREE) throw new Error('The 3D library could not be loaded.');
   sceneController = createOffice(window.THREE);
-  status.textContent = window.THREE.GLTFLoader && location.protocol !== 'file:'
-    ? '3D OFFICE / SELECT AN OBJECT OR DESTINATION'
-    : 'Detailed furniture and avatar unavailable. Use a web server to view the full office.';
+  if (!window.THREE.GLTFLoader || location.protocol === 'file:') {
+    status.textContent = 'Detailed furniture and avatar unavailable. Use a web server to view the full office.';
+  }
 } catch (error) {
   console.error('Unable to start the interactive office:', error);
   status.textContent = '3D view unavailable. Use the destinations below to explore.';
   canvas.hidden = true;
+  sceneLoading.hidden = true;
+  sceneWrap.classList.remove('is-loading');
   avatarNote.hidden = true;
 }

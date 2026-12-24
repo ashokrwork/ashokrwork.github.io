@@ -8,10 +8,10 @@
   <meta name="description" content="Explore Ahmed Shokr's career, skills, education and work in an interactive 3D office.">
   <title>Ahmed Shokr — The Interactive Office</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="experience.css?v=5">
+  <link rel="stylesheet" href="experience.css?v=6">
   <script src="vendor/three.min.js" defer></script>
   <script src="vendor/GLTFLoader.js" defer></script>
-  <script src="experience.js?v=11" defer></script>
+  <script src="experience.js?v=12" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#explore">Skip to explore menu</a>
@@ -22,10 +22,14 @@
   </header>
 
   <main>
-    <div class="scene-wrap">
+    <div class="scene-wrap is-loading">
       <canvas id="scene" aria-hidden="true"></canvas>
       <div class="scene-vignette" aria-hidden="true"></div>
       <div id="markers" class="markers" aria-hidden="true"></div>
+      <div class="scene-loading" id="scene-loading" aria-hidden="true">
+        <span class="loading-ring"></span>
+        <span>PREPARING THE 3D OFFICE</span>
+      </div>
     </div>
 
     <section class="intro" id="scene-intro" aria-labelledby="page-title">

@@ -1,8 +1,52 @@
 const { test, expect } = require('@playwright/test');
 
+test.describe.configure({ timeout: 90000 });
+
+test('the scene waits for detailed assets while navigation remains usable', async ({ page }) => {
+  await page.goto('/');
+  const webglAvailable = await page.evaluate(() => {
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('webgl2') || canvas.getContext('webgl');
+    if (context) context.getExtension('WEBGL_lose_context')?.loseContext();
+    return Boolean(context);
+  });
+  test.skip(!webglAvailable, 'WebGL is unavailable in this browser environment');
+  const pending = ['avatar/model.glb', 'Sofa_01/model.gltf'].map((path) => {
+    let release;
+    let requested;
+    return {
+      path,
+      gate: new Promise((resolve) => { release = resolve; }),
+      started: new Promise((resolve) => { requested = resolve; }),
+      release: () => release(),
+      requested: () => requested()
+    };
+  });
+  for (const asset of pending) {
+    await page.route(`**/office-assets/${asset.path}`, async (route) => {
+      asset.requested();
+      await asset.gate;
+      await route.continue();
+    });
+  }
+  await page.goto('/experience.html', { waitUntil: 'domcontentloaded' });
+  await Promise.all(pending.map((asset) => asset.started));
+  await expect(page.locator('#scene-loading')).toBeVisible();
+  await expect(page.locator('#markers')).toHaveCSS('visibility', 'hidden');
+  await expect(page.locator('#scene-status')).toContainText('Loading the office');
+  await page.locator('[data-destination="career"]').click();
+  await expect(page.locator('#detail-title')).toHaveText('A career in motion.');
+  pending[0].release();
+  await expect(page.locator('#avatar-note')).toBeHidden({ timeout: 45000 });
+  await expect(page.locator('#scene-loading')).toBeVisible();
+  pending[1].release();
+  await expect(page.locator('#scene-loading')).toBeHidden({ timeout: 45000 });
+  await expect(page.locator('#scene-status')).toContainText('3D OFFICE', { timeout: 45000 });
+});
+
 test('office destinations and scene markers open details and return to the office', async ({ page }) => {
   await page.goto('/experience.html');
-  await expect(page.locator('#scene-status')).toContainText('3D OFFICE');
+  await expect(page.locator('#scene-status')).toContainText('3D OFFICE', { timeout: 45000 });
   await expect(page.locator('#avatar-note')).toBeHidden();
   for (const [key, title] of [
     ['about', 'The human behind the work.'],
@@ -35,6 +79,7 @@ test('office navigation remains available if the avatar cannot load', async ({ p
   await page.route('**/office-assets/avatar/model.glb', (route) => route.abort());
   await page.goto('/experience.html');
   await expect(page.locator('#avatar-note')).toContainText('Avatar unavailable');
+  await expect(page.locator('#scene-loading')).toBeHidden({ timeout: 45000 });
   await page.getByRole('button', { name: /the person/i }).click();
   await expect(page.getByRole('heading', { name: 'The human behind the work.' })).toBeVisible();
 });
@@ -57,6 +102,7 @@ test('the loaded avatar can be selected in the scene', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/experience.html');
+  await expect(page.locator('#scene-loading')).toBeHidden({ timeout: 45000 });
   await expect(page.locator('#avatar-note')).toBeHidden();
   const hit = await page.evaluate(() => {
     const original = THREE.Raycaster.prototype.intersectObjects;
@@ -93,6 +139,7 @@ test('office content remains available when WebGL is unavailable', async ({ page
   });
   await page.goto('/experience.html');
   await expect(page.locator('#scene-status')).toContainText('3D view unavailable');
+  await expect(page.locator('#scene-loading')).toBeHidden();
   await page.getByRole('button', { name: /education/i }).click();
   await expect(page.getByRole('heading', { name: 'Always learning.' })).toBeVisible();
 });
