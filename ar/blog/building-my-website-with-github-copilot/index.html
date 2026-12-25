@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d19">
+  <meta name="description" content="أحمد شكر يشارك قرارات التصميم والدروس وراء بناء موقعه ثنائي اللغة باستخدام GitHub Copilot.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; form-action 'none'">
+  <title>كيف بنيت موقعي باستخدام GitHub Copilot — أحمد شكر</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://shokr.io/ar/blog/building-my-website-with-github-copilot/">
+  <link rel="alternate" hreflang="ar" href="https://shokr.io/ar/blog/building-my-website-with-github-copilot/">
+  <link rel="alternate" hreflang="en" href="https://shokr.io/blog/building-my-website-with-github-copilot/">
+  <link rel="alternate" hreflang="x-default" href="https://shokr.io/blog/building-my-website-with-github-copilot/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://shokr.io/ar/blog/building-my-website-with-github-copilot/">
+  <meta property="og:title" content="كيف بنيت موقعي باستخدام GitHub Copilot">
+  <meta property="og:description" content="منظور إنسان يبني، حول التصميم والذكاء الاصطناعي وصنع تجربة هادفة.">
+  <meta property="og:image" content="https://shokr.io/social-preview-v2.png">
+  <meta property="og:image:alt" content="أحمد شكر — الناس والبيانات والذكاء الاصطناعي.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/blog.css?v=1">
+</head>
+<body class="blog-ar">
+  <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+  <header class="blog-header">
+    <a class="blog-brand" href="/ar/index.html" aria-label="أحمد شكر، الرئيسية" dir="ltr">
+      <img src="/favicon.svg" width="38" height="38" alt="">
+      <span lang="en">AHMED<br>SHOKR<span class="accent">.</span></span>
+    </a>
+    <nav class="blog-nav" aria-label="التنقل في الموقع">
+      <a href="/ar/blog/">المدونة</a>
+      <a href="/experience.html?lang=ar">المكتب التفاعلي <span aria-hidden="true">↖</span></a>
+      <a class="blog-language" href="/blog/building-my-website-with-github-copilot/" lang="en" hreflang="en" dir="ltr">English</a>
+    </nav>
+  </header>
+  <main id="main">
+    <header class="post-header">
+      <p class="blog-eyebrow">الذكاء الاصطناعي والبناء</p>
+      <h1>كيف بنيت موقعي باستخدام <em dir="ltr">GitHub Copilot.</em></h1>
+      <div class="post-meta"><span>أحمد شكر</span><time datetime="2026-12-25">٢٥ ديسمبر ٢٠٢٦</time></div>
+    </header>
+    <article class="post-content">
+      <p>الموقع الشخصي الجيد لا يكتفي بعرض السيرة المهنية. بل يساعد الزائر على فهم طريقة تفكير صاحبه، وما يبنيه، والأفكار التي يهتم بها.</p>
+      <p>كانت هذه نقطة البداية لموقعي الجديد: <a href="https://shokr.io/" dir="ltr">shokr.io</a>.</p>
+      <p>أردت مساحة تجمع الموضوعات التي شكّلت مسيرتي: الناس، والبيانات، والذكاء الاصطناعي، والمعمارية، وبناء أشياء مفيدة. كما أردت أن تعكس التجربة نفسها طريقتي في التعامل مع التكنولوجيا: نبدأ بهدف إنساني واضح، ثم نختار الأدوات التي تساعدنا على تحويله إلى واقع.</p>
+      <p>وكان GitHub Copilot جزءًا من هذه الرحلة.</p>
+
+      <h2>البداية من التجربة، لا من الكود</h2>
+      <p>لم يكن السؤال الأول: «ما إطار العمل الذي سأستخدمه؟»</p>
+      <p>بل كان: <strong>ماذا أريد للزائر أن يشعر ويفهم عندما يدخل الموقع؟</strong></p>
+      <p>أردت موقعًا واضحًا وشخصيًا، وفي الوقت نفسه يترك مساحة للفضول والاكتشاف. لذلك تعاملت مع العمل بوصفه تجربة تصميم، إلى جانب كونه مشروع تطوير.</p>
+      <p>استعنت بـ Copilot بمنظور مصمم يهتم بتجربة المستخدم وواجهاتها: استكشاف هيكل الموقع، والتفكير في طريقة التنقل، وتطوير الهوية البصرية، ثم تحويل هذه الأفكار إلى كود يعمل. لم يكن الهدف قبول أول نتيجة، بل مراجعتها واختبارها وتقديم الملاحظات وتحسينها.</p>
+      <p>وهذا الفرق مهم. يمكن للذكاء الاصطناعي أن يساعد في توليد الخيارات، لكن الحكم البشري هو ما يحدد أي الخيارات يخدم التجربة فعلًا.</p>
+
+      <h2>قصة واحدة، وطرق مختلفة لاستكشافها</h2>
+      <p>يعرض الموقع التقليدي أعمالي وخبراتي وأفكاري بطريقة مألوفة، لمن يريد الوصول إلى المعلومات مباشرة.</p>
+      <p>وإلى جانبه، يقدّم <a href="/experience.html?lang=ar">المكتب التفاعلي ثلاثي الأبعاد</a> طريقة أخرى لاستكشاف القصة نفسها. يمكن للزائر التنقل بين مساحات تمثل مسيرتي المهنية، ومهاراتي، وتعليمي، وأعمالًا مختارة.</p>
+      <p>وعملنا أيضًا على تحسين الانتقال بين أجزاء المشهد، بحيث يشعر الزائر بأنه يتحرك داخل مساحة، بدلًا من القفز بين شاشات منفصلة. وفي الوقت نفسه، يظل احترام إعدادات تقليل الحركة مهمًا لمن يفضّل ذلك.</p>
+      <p>الدرس بالنسبة لي: يجب أن يكون للميزة المبهرة هدف. التجربة ثلاثية الأبعاد دعوة للاستكشاف، وليست بديلًا عن موقع واضح وسهل الاستخدام.</p>
+
+      <h2>مساحة للعربية والإنجليزية</h2>
+      <p>اللغة جزء من التجربة، وليست إضافة لاحقة.</p>
+      <p>يقدّم الموقع نسختين بالعربية والإنجليزية، بما في ذلك المكتب ثلاثي الأبعاد. ويمكن للزائر تغيير اللغة داخل التجربة، ثم العودة إلى الموقع التقليدي باللغة نفسها.</p>
+      <p>وتسير هذه المدونة في الاتجاه ذاته: مساحة للأفكار المطوّلة باللغتين. الهدف ليس ترجمة الكلمات فقط، بل إتاحة الأفكار لعدد أكبر من الأشخاص الذين أود الوصول إليهم.</p>
+
+      <h2>تجربة الذكاء الاصطناعي بمسؤولية</h2>
+      <p>يضم الموقع أيضًا دليلًا تجريبيًا يعتمد على الذكاء الاصطناعي، للإجابة عن أسئلة حول خلفيتي المهنية المتاحة للعامة.</p>
+      <p>وله حدود واضحة: يعمل على الجهاز في إصدارات Chrome المكتبية المدعومة، وقد يتطلب تنزيل نموذج، وقد يخطئ. كما أن إجاباته لا تمثلني شخصيًا.</p>
+      <p>هذه الشفافية مهمة. فتجربة الذكاء الاصطناعي المفيدة يجب أن توضّح للمستخدم ما تستطيع فعله، وأين يحتاج إلى استخدام حكمه الشخصي.</p>
+
+      <h2>ما الذي أكدته لي هذه التجربة؟</h2>
+      <p>أكدت لي تجربة البناء مع Copilot فكرة أراها تتكرر في مشاريع البيانات والمعمارية والذكاء الاصطناعي:</p>
+      <p><strong>التكنولوجيا قد تسرّع العمل، لكن الناس هم من يحددون الاتجاه.</strong></p>
+      <p>كان دوري هو تحديد الهدف، وتقديم السياق، واتخاذ القرارات، ومراجعة النتائج، ومواصلة تحسين التجربة. وساعدني Copilot على تحويل الأفكار إلى خيارات وتنفيذات قابلة للتجربة.</p>
+      <p>الموقع منشور، لكنني لا أراه مشروعًا انتهى. أراه مساحة لمواصلة التجربة، ومشاركة ما أتعلمه، والتواصل مع أشخاص يخوضون رحلات مشابهة.</p>
+      <p>إذا استخدمت الذكاء الاصطناعي في بناء شيء ما، يهمني أن أعرف: <strong>ما الذي تغيّر في طريقة عملك؟</strong></p>
+      <p><a href="/ar/blog/">العودة إلى المدونة ←</a></p>
+    </article>
+  </main>
+  <footer class="blog-footer"><span>© أحمد شكر</span><a href="/ar/index.html">العودة إلى الموقع <span aria-hidden="true">↖</span></a></footer>
+</body>
+</html>

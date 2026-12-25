@@ -80,6 +80,36 @@ test('both language pages retain the same public story sources', async ({ page }
   expect(await sources()).toEqual(english);
 });
 
+test('bilingual blog is reachable and switches languages on mobile and desktop', async ({ page }) => {
+  for (const width of [320, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await page.locator('.blog-entry-link').click();
+    await expect(page).toHaveURL(/\/blog\/$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('#blog-posts')).toBeVisible();
+    await expect(page.locator('.blog-archive .blog-card')).toHaveCount(2);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://shokr.io/blog/');
+    await expect(page.locator('html')).toHaveJSProperty('scrollWidth', await page.locator('html').evaluate((element) => element.clientWidth));
+    await page.locator('.blog-language').click();
+    await expect(page).toHaveURL(/\/ar\/blog\/$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.locator('#blog-posts')).toBeVisible();
+    await expect(page.locator('.blog-archive .blog-card')).toHaveCount(2);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://shokr.io/ar/blog/');
+    await expect(page.locator('html')).toHaveJSProperty('scrollWidth', await page.locator('html').evaluate((element) => element.clientWidth));
+    await page.locator('.blog-language').click();
+    await expect(page).toHaveURL(/\/blog\/$/);
+    await page.locator('.blog-brand').click();
+    await expect(page).toHaveURL(/\/index\.html$/);
+    await page.goto('/ar/');
+    await page.locator('.blog-entry-link').click();
+    await expect(page).toHaveURL(/\/ar\/blog\/$/);
+    await expect(page.locator('.blog-nav a[href$="lang=ar"]')).toHaveAttribute('href', '../../experience.html?lang=ar');
+  }
+});
+
 test('both language pages reference loadable favicons', async ({ page, request }) => {
   for (const route of ['/', '/ar/']) {
     await page.goto(route);

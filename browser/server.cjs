@@ -8,6 +8,11 @@ const files = new Map([
   ['/index.html', ['index.html', 'text/html; charset=utf-8']],
   ['/ar/', ['ar/index.html', 'text/html; charset=utf-8']],
   ['/ar/index.html', ['ar/index.html', 'text/html; charset=utf-8']],
+  ['/blog/', ['blog/index.html', 'text/html; charset=utf-8']],
+  ['/blog/index.html', ['blog/index.html', 'text/html; charset=utf-8']],
+  ['/ar/blog/', ['ar/blog/index.html', 'text/html; charset=utf-8']],
+  ['/ar/blog/index.html', ['ar/blog/index.html', 'text/html; charset=utf-8']],
+  ['/blog.css', ['blog.css', 'text/css; charset=utf-8']],
   ['/styles.css', ['styles.css', 'text/css; charset=utf-8']],
   ['/script.js', ['script.js', 'text/javascript; charset=utf-8']],
   ['/guide.js', ['guide.js', 'text/javascript; charset=utf-8']],
@@ -26,6 +31,7 @@ const files = new Map([
   ['/office-assets/avatar/model.glb', ['office-assets/avatar/model.glb', 'model/gltf-binary']],
   ['/favicon.svg', ['favicon.svg', 'image/svg+xml']],
   ['/favicon.ico', ['favicon.ico', 'image/x-icon']],
+  ['/social-preview-v2.png', ['social-preview-v2.png', 'image/png']],
   ['/vendor/markdown-it.min.js', ['vendor/markdown-it.min.js', 'text/javascript; charset=utf-8']],
   ['/me.png', ['me.png', 'image/png']],
   ['/portrait.webp', ['portrait.webp', 'image/webp']],
@@ -35,8 +41,10 @@ const files = new Map([
 http.createServer(async (req, res) => {
   const pathname = new URL(req.url, 'http://localhost').pathname;
   const modelAsset = /^\/office-assets\/(?:modern_arm_chair_01|desk_lamp_arm_01|Sofa_01|potted_plant_02|modern_coffee_table_01)\/(?:textures\/)?[a-zA-Z0-9_.-]+\.(gltf|bin|jpg)$/.exec(pathname);
+  const blogArticle = /^\/((?:ar\/)?blog\/[a-z0-9]+(?:-[a-z0-9]+)*)\/(?:index\.html)?$/.exec(pathname);
   const modelTypes = { gltf: 'model/gltf+json', bin: 'application/octet-stream', jpg: 'image/jpeg' };
-  const file = files.get(pathname) || (modelAsset && [pathname.slice(1), modelTypes[modelAsset[1]]]);
+  const file = files.get(pathname) || (modelAsset && [pathname.slice(1), modelTypes[modelAsset[1]]]) ||
+    (blogArticle && [`${blogArticle[1]}/index.html`, 'text/html; charset=utf-8']);
   if (!file) {
     res.writeHead(404).end('Not found');
     return;

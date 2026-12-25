@@ -346,3 +346,46 @@ test('Arabic page supports RTL, links back, and identifies the English-only guid
   }
   assert.equal((html.match(/class="case-diagram"/g) || []).length, 3);
 });
+
+test('blog indexes expose reciprocal language links and the existing archive', () => {
+  const english = fs.readFileSync(path.join(__dirname, '..', 'blog', 'index.html'), 'utf8');
+  const arabic = fs.readFileSync(path.join(__dirname, '..', 'ar', 'blog', 'index.html'), 'utf8');
+  assert.match(english, /rel="canonical" href="https:\/\/shokr\.io\/blog\/"/);
+  assert.match(arabic, /rel="canonical" href="https:\/\/shokr\.io\/ar\/blog\/"/);
+  assert.match(english, /hreflang="ar" href="https:\/\/shokr\.io\/ar\/blog\/"/);
+  assert.match(arabic, /hreflang="en" href="https:\/\/shokr\.io\/blog\/"/);
+  assert.match(arabic, /<html lang="ar" dir="rtl">/);
+  for (const html of [english, arabic]) {
+    assert.match(html, /id="blog-posts"/);
+    assert.match(html, /linkedin\.com\/pulse\/from-ai-experimentation-enterprise-trust/);
+    assert.match(html, /linkedin\.com\/pulse\/data-protection-officer-architect/);
+  }
+});
+
+test('website-building article has matching bilingual navigation and metadata', () => {
+  const slug = 'building-my-website-with-github-copilot';
+  const english = fs.readFileSync(path.join(__dirname, '..', 'blog', slug, 'index.html'), 'utf8');
+  const arabic = fs.readFileSync(path.join(__dirname, '..', 'ar', 'blog', slug, 'index.html'), 'utf8');
+  const englishUrl = `https://shokr.io/blog/${slug}/`;
+  const arabicUrl = `https://shokr.io/ar/blog/${slug}/`;
+  for (const [html, canonical, otherPath] of [
+    [english, englishUrl, `/ar/blog/${slug}/`],
+    [arabic, arabicUrl, `/blog/${slug}/`]
+  ]) {
+    assert.ok(html.includes(`rel="canonical" href="${canonical}"`));
+    assert.ok(html.includes(`hreflang="en" href="${englishUrl}"`));
+    assert.ok(html.includes(`hreflang="ar" href="${arabicUrl}"`));
+    assert.ok(html.includes(`class="blog-language" href="${otherPath}"`));
+    assert.match(html, /<article class="post-content">/);
+    assert.match(html, /<time datetime="2026-12-25">/);
+  }
+  assert.match(arabic, /<html lang="ar" dir="rtl">/);
+  for (const [indexPath, articlePath] of [
+    [['blog', 'index.html'], `/blog/${slug}/`],
+    [['ar', 'blog', 'index.html'], `/ar/blog/${slug}/`]
+  ]) {
+    const index = fs.readFileSync(path.join(__dirname, '..', ...indexPath), 'utf8');
+    assert.ok(index.includes(`href="${articlePath}"`));
+    assert.doesNotMatch(index, /class="blog-empty"/);
+  }
+});
