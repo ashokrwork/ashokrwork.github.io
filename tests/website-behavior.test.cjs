@@ -389,3 +389,16 @@ test('website-building article has matching bilingual navigation and metadata', 
     assert.doesNotMatch(index, /class="blog-empty"/);
   }
 });
+
+test('all public page types load the shared analytics consent interface', () => {
+  for (const file of [
+    'index.html', 'ar/index.html', 'experience.html', 'blog/index.html', 'ar/blog/index.html',
+    'blog/building-my-website-with-github-copilot/index.html',
+    'ar/blog/building-my-website-with-github-copilot/index.html'
+  ]) {
+    const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+    assert.match(html, /href="\/analytics-consent\.css\?v=1"/, file);
+    assert.match(html, /src="\/analytics-consent\.js\?v=1" defer/, file);
+    assert.match(html, /script-src 'self' https:\/\/www\.googletagmanager\.com/, file);
+  }
+});

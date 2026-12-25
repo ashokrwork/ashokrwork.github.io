@@ -1,8 +1,11 @@
 const { test, expect } = require('@playwright/test');
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, testInfo) => {
   page.on('requestfailed', (request) => console.error(`Request failed: ${request.url()} (${request.failure()?.errorText})`));
   page.on('pageerror', (error) => console.error(`Page error: ${error.message}`));
+  if (!testInfo.tags.includes('@consent')) {
+    await page.addInitScript(() => localStorage.setItem('shokr-analytics-consent', 'denied'));
+  }
 });
 
 test('English and Arabic pages navigate and render at mobile and desktop widths', async ({ page }) => {
@@ -124,6 +127,92 @@ test('articles provide a wider reading area without mobile overflow in both lang
       if (width === 1440) expect(layout.textWidth).toBeGreaterThan(900);
     }
   }
+});
+
+test.describe('analytics consent', { tag: '@consent' }, () => {
+test('analytics stays off after declining across pages and languages', async ({ page }) => {
+  let requests = 0;
+  await page.route('https://www.googletagmanager.com/**', async (route) => {
+    requests++;
+    await route.fulfill({ contentType: 'application/javascript', body: 'window.mockGtmLoaded = true;' });
+  });
+  await page.goto('/ar/');
+  await expect(page.locator('#privacy-title')).toHaveText('ساعدني في تحسين الموقع');
+  await expect(page.locator('.privacy-banner')).toBeVisible();
+  expect(requests).toBe(0);
+  await page.locator('.privacy-actions button').last().click();
+  await page.goto('/blog/building-my-website-with-github-copilot/');
+  await expect(page.locator('.privacy-settings-button')).toBeVisible();
+  await expect(page.locator('.privacy-banner')).toBeHidden();
+  await page.goto('/experience.html?lang=ar');
+  await expect(page.locator('.privacy-settings-button')).toHaveText('إعدادات الخصوصية');
+  expect(requests).toBe(0);
+});
+
+test('analytics loads only after acceptance and stops after withdrawal', async ({ page }) => {
+  let requests = 0;
+  await page.route('https://www.googletagmanager.com/**', async (route) => {
+    requests++;
+    await route.fulfill({ contentType: 'application/javascript', body: 'window.mockGtmLoaded = true;' });
+  });
+  await page.goto('/blog/');
+  expect(requests).toBe(0);
+  await page.locator('.privacy-accept').click();
+  await expect.poll(() => requests).toBe(1);
+  const consent = await page.evaluate(() => window.dataLayer.map((item) => Array.from(item)));
+  expect(consent[0][0]).toBe('consent');
+  expect(consent[0][2].analytics_storage).toBe('denied');
+  expect(consent[0][2].ad_storage).toBe('denied');
+  expect(consent[1][2].analytics_storage).toBe('granted');
+  await page.goto('/ar/blog/');
+  await expect.poll(() => requests).toBe(2);
+  await page.locator('.privacy-settings-button').click();
+  await Promise.all([
+    page.waitForEvent('load'),
+    page.locator('.privacy-actions button').last().click()
+  ]);
+  await expect(page.locator('.privacy-banner')).toBeHidden();
+  expect(requests).toBe(2);
+  await page.reload();
+  expect(requests).toBe(2);
+});
+
+test('storage failures are reported without loading analytics', async ({ page }) => {
+  let requests = 0;
+  await page.route('https://www.googletagmanager.com/**', async (route) => {
+    requests++;
+    await route.abort();
+  });
+  await page.addInitScript(() => {
+    Storage.prototype.getItem = () => { throw new Error('Storage unavailable'); };
+    Storage.prototype.setItem = () => { throw new Error('Storage unavailable'); };
+  });
+  await page.goto('/blog/');
+  await expect(page.locator('.privacy-error')).toBeVisible();
+  await page.locator('.privacy-accept').click();
+  await expect(page.locator('.privacy-error')).toBeVisible();
+  expect(requests).toBe(0);
+});
+
+test('a restored page rechecks consent before keeping analytics active', async ({ page }) => {
+  let requests = 0;
+  await page.route('https://www.googletagmanager.com/**', async (route) => {
+    requests++;
+    await route.fulfill({ contentType: 'application/javascript', body: 'window.mockGtmLoaded = true;' });
+  });
+  await page.goto('/blog/');
+  await page.locator('.privacy-accept').click();
+  await expect.poll(() => requests).toBe(1);
+  await Promise.all([
+    page.waitForEvent('load'),
+    page.evaluate(() => {
+      localStorage.setItem('shokr-analytics-consent', 'denied');
+      window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+    })
+  ]);
+  expect(requests).toBe(1);
+  await expect(page.locator('.privacy-settings-button')).toBeVisible();
+});
 });
 
 test('both language pages reference loadable favicons', async ({ page, request }) => {

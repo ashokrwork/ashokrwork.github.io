@@ -2,6 +2,10 @@ const { test, expect } = require('@playwright/test');
 
 test.describe.configure({ timeout: 90000 });
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('shokr-analytics-consent', 'denied'));
+});
+
 test('the scene waits for detailed assets while navigation remains usable', async ({ page }) => {
   await page.goto('/');
   const webglAvailable = await page.evaluate(() => {
