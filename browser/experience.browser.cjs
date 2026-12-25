@@ -159,6 +159,61 @@ test('office navigation fits a narrow screen with reduced motion', async ({ page
   await expect(page.locator('#detail')).toBeHidden();
 });
 
+test('mobile scenes retain their proportions and leave room for every detail card', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/experience.html');
+  await expect(page.locator('#scene-loading')).toBeHidden({ timeout: 45000 });
+  test.skip(!(await page.locator('#scene').isVisible()), 'WebGL is unavailable in this browser environment');
+
+  for (const [width, height] of [[320, 700], [390, 844], [430, 932]]) {
+    await page.setViewportSize({ width, height });
+    for (const key of ['about', 'career', 'education', 'skills', 'work']) {
+      await page.locator(`[data-destination="${key}"]`).click();
+      await expect.poll(() => page.evaluate(() => {
+        const scene = document.querySelector('#scene').getBoundingClientRect();
+        const header = document.querySelector('.topbar').getBoundingClientRect();
+        return Math.abs(scene.top - header.bottom);
+      })).toBeLessThan(1);
+      const layout = await page.evaluate(() => {
+        const scene = document.querySelector('#scene');
+        const sceneRect = scene.getBoundingClientRect();
+        const detail = document.querySelector('#detail').getBoundingClientRect();
+        const navigation = document.querySelector('#explore').getBoundingClientRect();
+        return {
+          sceneWidth: sceneRect.width, sceneHeight: sceneRect.height,
+          bufferRatio: scene.width / scene.height, sceneTop: sceneRect.top,
+          detailTop: detail.top, detailHeight: detail.height, detailBottom: detail.bottom,
+          navigationTop: navigation.top, scrollWidth: document.documentElement.scrollWidth
+        };
+      });
+      expect(layout.scrollWidth).toBe(width);
+      expect(layout.sceneWidth / layout.sceneHeight).toBeCloseTo(layout.bufferRatio, 2);
+      expect(layout.sceneWidth / layout.sceneHeight).toBeGreaterThanOrEqual(0.9);
+      expect(layout.sceneWidth / layout.sceneHeight).toBeLessThanOrEqual(1.1);
+      expect(layout.detailHeight).toBeLessThanOrEqual(height * 0.38 + 1);
+      expect(layout.detailTop - layout.sceneTop).toBeGreaterThan(layout.sceneHeight * 0.45);
+      expect(layout.detailBottom).toBeLessThan(layout.navigationTop);
+      await page.locator('#detail').evaluate((detail) => { detail.scrollTop = detail.scrollHeight; });
+      await expect(page.locator('#detail-link')).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Back to office', exact: true })).toBeVisible();
+    }
+    await page.getByRole('button', { name: 'Back to office', exact: true }).click();
+    await expect(page.locator('#detail')).toBeHidden();
+    await expect(page.locator('.scene-wrap')).not.toHaveClass(/is-focused/);
+  }
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect.poll(() => page.locator('#scene').evaluate((scene) => {
+    const bounds = scene.getBoundingClientRect();
+    return Math.max(
+      Math.abs(bounds.width - innerWidth),
+      Math.abs(bounds.height - (innerHeight - document.querySelector('.topbar').getBoundingClientRect().height)),
+      Math.abs(scene.width / scene.height - bounds.width / bounds.height) * 100
+    );
+  })).toBeLessThan(1);
+});
+
 test('detailed office materials and furniture load without errors', async ({ page }) => {
   const failures = [];
   page.on('requestfailed', (request) => failures.push(request.url()));

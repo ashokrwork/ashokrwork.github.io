@@ -89,7 +89,6 @@ function selectDestination(key, source) {
   document.getElementById('detail-index').textContent = content.index;
   document.getElementById('detail-title').textContent = content.title;
   document.getElementById('detail-portrait').hidden = key !== 'about';
-  detail.classList.toggle('detail--person', key === 'about');
   document.getElementById('detail-description').textContent = content.description;
   const list = document.getElementById('detail-list');
   list.replaceChildren(...content.facts.map((fact) => {
@@ -119,6 +118,7 @@ function selectDestination(key, source) {
   buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.destination === key)));
   intro.hidden = true;
   detail.hidden = false;
+  sceneWrap.classList.add('is-focused');
   detail.scrollTop = 0;
   document.getElementById('detail-title').focus({ preventScroll: true });
   if (sceneController) sceneController.focus(key);
@@ -129,6 +129,7 @@ function closeDestination() {
   selected = null;
   detail.hidden = true;
   intro.hidden = false;
+  sceneWrap.classList.remove('is-focused');
   buttons.forEach((button) => button.setAttribute('aria-pressed', 'false'));
   if (sceneController) sceneController.reset();
   if (lastButton) lastButton.focus();
@@ -569,11 +570,13 @@ function createOffice(THREE) {
     if (!width || !height) return;
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    camera.fov = width < 600 ? 80 : 60;
+    camera.fov = 60;
     camera.updateProjectionMatrix();
-    if (selected === 'about') destinationTarget.y = width < 600 ? 0.1 : 1.15;
   }
   window.addEventListener('resize', resize);
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver(resize).observe(sceneWrap);
+  }
   resize();
   let lastTime = 0;
   let frame;
@@ -644,11 +647,12 @@ function createOffice(THREE) {
     focus(key) {
       destinationPosition = anchors[key].position.clone();
       destinationTarget = anchors[key].target.clone();
-      if (key === 'about' && sceneWrap.clientWidth < 600) destinationTarget.y = 0.1;
+      resize();
     },
     reset() {
       destinationPosition = defaultPosition.clone();
       destinationTarget = defaultTarget.clone();
+      resize();
     }
   };
 }

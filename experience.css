@@ -78,6 +78,8 @@ h1 em{color:#8af5df;font-style:normal}
 @media(max-width:600px){
   .topbar{height:68px;padding:0 5%}
   main{min-height:calc(100dvh - 68px)}
+  .scene-wrap{top:clamp(110px,22dvh,180px);bottom:auto;height:min(100vw,calc(100% - 225px))}
+  .scene-wrap.is-focused{top:0}
   .brand-icon{font-size:26px}
   .classic-link{padding:10px;font-size:11px}
   .scene-vignette{background:linear-gradient(0deg,rgba(5,12,22,.96),rgba(5,12,22,.08) 45%,rgba(5,12,22,.48))}
@@ -86,8 +88,7 @@ h1 em{color:#8af5df;font-style:normal}
   .intro>p:not(.eyebrow){font-size:13px;max-width:290px}
   .intro .hint{margin-top:12px;font-size:10px!important}
   .marker{font-size:9px}
-  .detail{top:auto;bottom:145px;right:4%;left:4%;width:auto;max-height:calc(100% - 170px);transform:none;padding:22px;background:rgba(11,25,38,.95)}
-  .detail--person{max-height:min(38vh,calc(100% - 170px))}
+  .detail{top:auto;bottom:145px;right:4%;left:4%;width:auto;max-height:min(38dvh,calc(100% - 170px));transform:none;padding:22px;background:rgba(11,25,38,.95)}
   .detail h2{font-size:29px;margin:12px 0}
   .detail-description,.detail-list{font-size:13px;line-height:1.5}
   .detail-list{margin:12px 0}
