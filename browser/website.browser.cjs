@@ -110,6 +110,22 @@ test('bilingual blog is reachable and switches languages on mobile and desktop',
   }
 });
 
+test('articles provide a wider reading area without mobile overflow in both languages', async ({ page }) => {
+  for (const width of [320, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const prefix of ['', '/ar']) {
+      await page.goto(`${prefix}/blog/building-my-website-with-github-copilot/`);
+      const layout = await page.locator('.post-content p').first().evaluate((paragraph) => ({
+        textWidth: paragraph.getBoundingClientRect().width,
+        clientWidth: document.documentElement.clientWidth,
+        scrollWidth: document.documentElement.scrollWidth
+      }));
+      expect(layout.scrollWidth).toBe(layout.clientWidth);
+      if (width === 1440) expect(layout.textWidth).toBeGreaterThan(900);
+    }
+  }
+});
+
 test('both language pages reference loadable favicons', async ({ page, request }) => {
   for (const route of ['/', '/ar/']) {
     await page.goto(route);
