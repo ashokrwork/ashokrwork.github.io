@@ -57,7 +57,7 @@ async function setup(model, markdownParser = markdownit) {
   };
   const context = {
     document,
-    window: { matchMedia: () => ({ matches: false, addEventListener() {} }) },
+    window: { addEventListener() {}, matchMedia: () => ({ matches: false, addEventListener() {} }) },
     LanguageModel: model,
     markdownit: markdownParser,
     AbortController,

@@ -67,12 +67,99 @@ const destinations = {
   }
 };
 
+const arabicDestinations = {
+  about: {
+    index: '01 / من أنا',
+    title: 'الإنسان وراء العمل.',
+    description: 'أنا أحمد، مهندس حلول ومعماري وبنّاء مقيم في دبي. أربط بين الناس والبيانات والذكاء الاصطناعي لتحويل الأفكار المعقدة إلى حلول مفيدة.',
+    facts: [
+      { label: 'فضولي بطبعي، وبنّاء بشغفي', text: 'انتقلت في رحلتي من كتابة البرمجيات إلى تصميم الأنظمة المؤسسية والمساعدة في بناء شركة تقنية مالية.' },
+      { label: 'الناس والبيانات والذكاء الاصطناعي', text: 'أستمتع بتبسيط الأفكار المعقدة وربط التكنولوجيا بالناس والقرارات التي تخدمها.' },
+      { label: 'مقيم في دبي', text: 'تمتد خبرتي عبر دول الخليج ومصر، وأعمل باللغتين العربية والإنجليزية.' }
+    ],
+    link: 'ar/index.html#story', linkText: 'تعرّف على أحمد'
+  },
+  career: {
+    index: '02 / المسيرة المهنية',
+    title: 'مسيرة متجددة.',
+    description: 'من هندسة البرمجيات إلى المعمارية المؤسسية والتقنية المالية وهندسة الحلول، تمحورت كل مرحلة حول ربط الأفكار بالأثر.',
+    facts: [
+      { label: '2026 / Salesforce، دبي', text: 'مهندس حلول أول يجمع البيانات والحوكمة والذكاء الاصطناعي من خلال المعمارية والحوار مع العملاء.' },
+      { label: '2025–2026 / Informatica، دبي', text: 'مهندس حلول للحسابات يعمل على إدارة البيانات والحوكمة والتكامل والشراكات مع العملاء.' },
+      { label: '2022–2025 / FinFlx، دبي', text: 'عملت في المنتج والعمليات والتكنولوجيا مديرًا للعمليات والمنتج، ثم مديرًا للتقنية والمنتج وشريكًا مؤسسًا.' },
+      { label: '2019–2022 / Gulf Business Machines، الكويت', text: 'معماري تحول رقمي في المبيعات التقنية والحلول الجاهزة وورش العمل المعمارية.' },
+      { label: '2018–2019 / بيت التمويل الكويتي', text: 'معماري بيانات مؤسسية يعمل على مواءمة البيانات والحوكمة والتكامل والمتطلبات التنظيمية.' },
+      { label: '2013–2018 / وزارة المالية، الكويت', text: 'استشاري ومعماري أول يعمل على سير العمل المؤسسي والتحليلات وقيادة الفرق التقنية.' },
+      { label: '2006–2013 / بداية المسيرة', text: 'تطوير البرمجيات والاستشارات والقيادة التقنية في مصر وقطر والكويت.' }
+    ],
+    link: 'ar/index.html#journey-title', linkText: 'استكشف المسيرة'
+  },
+  education: {
+    index: '03 / التعليم',
+    title: 'التعلّم مستمر.',
+    description: 'تطورت دراستي لنظم المعلومات إلى فضول مستمر حول دور البيانات والذكاء الاصطناعي في مساعدة الناس على اتخاذ قرارات أفضل.',
+    facts: [
+      { label: '2020 / الذكاء الاصطناعي وتعلّم الآلة', text: 'برنامج دراسات عليا في الذكاء الاصطناعي وتعلّم الآلة من Texas McCombs.' },
+      { label: '2005 / نظم المعلومات', text: 'بكالوريوس نظم المعلومات، جامعة المنصورة.' },
+      { label: 'التطوير المستمر', text: 'تدريب في Azure OpenAI وMicrosoft Solution Selling وحوكمة البيانات والتكامل وإدارة البيانات الرئيسية.' },
+      { label: 'التعلّم المستمر', text: 'فضول دائم حول كيف تساعد البيانات والذكاء الاصطناعي والتصميم المدروس الناس على اتخاذ قرارات أفضل.' }
+    ],
+    link: 'ar/index.html#story', linkText: 'المزيد عن رحلتي'
+  },
+  skills: {
+    index: '04 / الخبرات',
+    title: 'ربط الأفكار ببعضها.',
+    description: 'أعمل عند تقاطع الاستراتيجية والتنفيذ، وأجمع الناس حول تكنولوجيا هادفة وجديرة بالثقة.',
+    facts: [
+      { label: 'الجاهزية للذكاء الاصطناعي والثقة', text: 'استكشاف دور البيانات المحكومة وسياق الأعمال والتصميم المسؤول في دعم الذكاء الاصطناعي المؤسسي.' },
+      { label: 'استراتيجية البيانات ومعماريتها', text: 'ربط الحوكمة وجودة البيانات وإدارة البيانات الرئيسية والتكامل باحتياجات الناس والأنظمة.' },
+      { label: 'تصميم الحلول واستكشاف الاحتياجات', text: 'جمع أصحاب المصلحة عبر استكشاف الاحتياجات وورش العمل التنفيذية والعروض وإثبات المفهوم.' },
+      { label: 'الخبرة التقنية', text: 'تشمل الخبرة Salesforce وMuleSoft وInformatica وMicrosoft Purview وAzure OpenAI وAzure AI Search وPower BI ومنتجات IBM وSharePoint و.NET وSQL Server.' }
+    ],
+    link: 'ar/index.html#services', linkText: 'اكتشف كيف أساعد'
+  },
+  work: {
+    index: '05 / أعمال مختارة',
+    title: 'أفكار هادفة.',
+    description: 'مجموعة من الرؤى حول الذكاء الاصطناعي المؤسسي وحماية البيانات ورحلة المؤسس من الفكرة إلى الأثر.',
+    facts: [
+      { label: 'الذكاء الاصطناعي المؤسسي / 2026', text: 'المساهمة في وكيل تحليلات ذكي يستند إلى بيانات وصفية محكومة ومقاييس معتمدة وسياق الأعمال.', href: destinations.work.facts[0].href, linkText: 'اقرأ مقال الذكاء الاصطناعي المؤسسي (بالإنجليزية)' },
+      { label: 'البيانات والثقة / 2025', text: 'استكشاف العلاقة بين معمارية البيانات وحمايتها عبر دورة حياتها، من الإنشاء والاستخدام إلى الاحتفاظ والحذف.', href: destinations.work.facts[1].href, linkText: 'اقرأ مقال دورة حياة البيانات (بالإنجليزية)' },
+      { label: 'التقنية المالية / FinFlx', text: 'الجمع بين المنتج والتكنولوجيا ورؤية المؤسس لتقديم حلول ادخار رقمية للعاملين في الشركات الصغيرة.', href: destinations.work.facts[2].href, linkText: 'استكشف FinFlx على Y Combinator (بالإنجليزية)' }
+    ],
+    link: 'ar/index.html#work', linkText: 'استكشف الأعمال'
+  }
+};
+
+const messages = {
+  loading: ['Loading the office…', 'جارٍ تحميل المكتب…'],
+  ready: ['3D OFFICE / SELECT AN OBJECT OR DESTINATION', 'المكتب ثلاثي الأبعاد / اختر عنصرًا أو وجهة'],
+  materials: ['Some office materials could not load; navigation remains available.', 'تعذّر تحميل بعض خامات المكتب؛ لا يزال التنقل متاحًا.'],
+  furniture: ['Some furniture could not load; navigation remains available.', 'تعذّر تحميل بعض الأثاث؛ لا يزال التنقل متاحًا.'],
+  avatarLoading: ['Loading the 3D avatar…', 'جارٍ تحميل الشخصية ثلاثية الأبعاد…'],
+  avatarFallback: ['Avatar unavailable; showing a temporary representation.', 'تعذّر تحميل الشخصية؛ يظهر تمثيل مؤقت بدلًا منها.'],
+  avatarServer: ['Avatar unavailable; use a web server to view the 3D model.', 'تعذّر تحميل الشخصية؛ استخدم خادم ويب لعرض النموذج ثلاثي الأبعاد.'],
+  interrupted: ['3D view interrupted. Use the destinations below to explore.', 'توقف العرض ثلاثي الأبعاد. استخدم الوجهات أدناه للاستكشاف.'],
+  server: ['Detailed furniture and avatar unavailable. Use a web server to view the full office.', 'الأثاث التفصيلي والشخصية غير متاحين. استخدم خادم ويب لعرض المكتب كاملًا.'],
+  unavailable: ['3D view unavailable. Use the destinations below to explore.', 'العرض ثلاثي الأبعاد غير متاح. استخدم الوجهات أدناه للاستكشاف.']
+};
+const markerLabels = {
+  about: ['THE PERSON', 'من أنا'], career: ['CAREER', 'المسيرة'],
+  education: ['EDUCATION', 'التعليم'], skills: ['SKILLS + AI', 'المهارات والذكاء الاصطناعي'],
+  work: ['SELECTED WORK', 'أعمال مختارة']
+};
+let language = new URLSearchParams(location.search).get('lang') === 'ar' ? 'ar' : 'en';
+let statusMessage = 'loading';
+let avatarMessage = 'avatarLoading';
+const translatedText = [...document.querySelectorAll('[data-ar]')].map((element) => [element, element.textContent]);
+
 const canvas = document.getElementById('scene');
 const sceneWrap = document.querySelector('.scene-wrap');
 const sceneLoading = document.getElementById('scene-loading');
 const status = document.getElementById('scene-status');
 const intro = document.getElementById('scene-intro');
 const detail = document.getElementById('detail');
+const travelNotice = document.getElementById('travel-notice');
 const buttons = [...document.querySelectorAll('[data-destination]')];
 const markers = document.getElementById('markers');
 const avatarNote = document.getElementById('avatar-note');
@@ -81,11 +168,22 @@ let sceneController;
 let selected = null;
 let lastButton = null;
 
-function selectDestination(key, source) {
-  const content = destinations[key];
-  if (!content) return;
-  selected = key;
-  lastButton = source || buttons.find((button) => button.dataset.destination === key);
+function translateMessage(key) {
+  return messages[key][language === 'ar' ? 1 : 0];
+}
+
+function setStatus(key) {
+  statusMessage = key;
+  status.textContent = translateMessage(key);
+}
+
+function setAvatarNote(key) {
+  avatarMessage = key;
+  avatarNote.textContent = translateMessage(key);
+}
+
+function renderDestination(key) {
+  const content = (language === 'ar' ? arabicDestinations : destinations)[key];
   document.getElementById('detail-index').textContent = content.index;
   document.getElementById('detail-title').textContent = content.title;
   document.getElementById('detail-portrait').hidden = key !== 'about';
@@ -115,18 +213,91 @@ function selectDestination(key, source) {
   arrow.textContent = '↗';
   link.append(arrow);
   link.href = content.link;
+}
+
+function updateTravelNotice() {
+  if (!travelNotice.hidden && selected) {
+    travelNotice.textContent = language === 'ar'
+      ? `جارٍ الانتقال إلى ${markerLabels[selected][1]}…`
+      : `Moving to ${markerLabels[selected][0]}…`;
+  }
+}
+
+function showDestination() {
+  if (!selected) return;
+  travelNotice.hidden = true;
+  detail.hidden = false;
+  const active = document.activeElement;
+  if (active === document.body || active === lastButton || active.classList.contains('marker') ||
+      active === document.getElementById('detail-title')) {
+    document.getElementById('detail-title').focus({ preventScroll: true });
+  }
+}
+
+function selectDestination(key, source) {
+  if (!destinations[key]) return;
+  selected = key;
+  lastButton = source || buttons.find((button) => button.dataset.destination === key);
+  renderDestination(key);
   buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.destination === key)));
   intro.hidden = true;
-  detail.hidden = false;
+  detail.hidden = true;
   sceneWrap.classList.add('is-focused');
   detail.scrollTop = 0;
-  document.getElementById('detail-title').focus({ preventScroll: true });
-  if (sceneController) sceneController.focus(key);
+  if (sceneController && !sceneWrap.classList.contains('is-loading') && !reducedMotion.matches) {
+    travelNotice.hidden = false;
+    updateTravelNotice();
+    sceneController.focus(key, showDestination);
+  } else {
+    if (sceneController) sceneController.focus(key);
+    showDestination();
+  }
 }
+
+function applyLanguage() {
+  const arabic = language === 'ar';
+  document.documentElement.lang = language;
+  document.documentElement.dir = arabic ? 'rtl' : 'ltr';
+  document.title = arabic ? 'أحمد شكر — المكتب التفاعلي' : 'Ahmed Shokr — The Interactive Office';
+  document.querySelector('meta[name="description"]').content = arabic
+    ? 'استكشف مسيرة أحمد شكر ومهاراته وتعليمه وأعماله في مكتب تفاعلي ثلاثي الأبعاد.'
+    : "Explore Ahmed Shokr's career, skills, education and work in an interactive 3D office.";
+  translatedText.forEach(([element, english]) => { element.textContent = arabic ? element.dataset.ar : english; });
+  const switcher = document.querySelector('.experience-language');
+  switcher.textContent = arabic ? 'English' : 'العربية';
+  switcher.lang = arabic ? 'en' : 'ar';
+  switcher.setAttribute('aria-label', arabic ? 'Read the interactive office in English' : 'اقرأ المكتب التفاعلي بالعربية');
+  document.querySelector('.brand').href = arabic ? 'ar/index.html' : 'index.html';
+  document.querySelector('.brand').setAttribute('aria-label', arabic ? 'أحمد شكر، الموقع التقليدي' : 'Ahmed Shokr, traditional website');
+  document.querySelector('.classic-link').href = arabic ? 'ar/index.html' : 'index.html';
+  document.querySelector('.detail-close').setAttribute('aria-label', arabic ? 'العودة إلى المكتب' : 'Back to office');
+  document.getElementById('explore').setAttribute('aria-label', arabic ? 'استكشف المكتب' : 'Explore the office');
+  document.getElementById('detail-portrait').alt = arabic ? 'أحمد شكر' : 'Ahmed Shokr';
+  setStatus(statusMessage);
+  setAvatarNote(avatarMessage);
+  if (selected) renderDestination(selected);
+  updateTravelNotice();
+  if (sceneController) sceneController.translate();
+}
+
+document.querySelector('.experience-language').addEventListener('click', () => {
+  language = language === 'ar' ? 'en' : 'ar';
+  try {
+    sessionStorage.setItem('office-return-language', language);
+  } catch (error) {
+    console.warn('Could not remember the office language for browser navigation:', error);
+  }
+  const url = new URL(location.href);
+  url.searchParams.set('lang', language);
+  history.replaceState(history.state, '', url);
+  applyLanguage();
+});
+applyLanguage();
 
 function closeDestination() {
   if (!selected) return;
   selected = null;
+  travelNotice.hidden = true;
   detail.hidden = true;
   intro.hidden = false;
   sceneWrap.classList.remove('is-focused');
@@ -159,8 +330,7 @@ function createOffice(THREE) {
   const defaultTarget = new THREE.Vector3(-0.2, 1.2, -1.0);
   camera.position.copy(defaultPosition);
   const cameraTarget = defaultTarget.clone();
-  let destinationPosition = defaultPosition.clone();
-  let destinationTarget = defaultTarget.clone();
+  let cameraTransition = null;
   scene.add(new THREE.HemisphereLight(0xc4e4f2, 0x554331, 1.2));
   const keyLight = new THREE.DirectionalLight(0xffe6c6, 2.2);
   keyLight.position.set(-5, 9, 5);
@@ -190,7 +360,7 @@ function createOffice(THREE) {
   const textureLoader = new THREE.TextureLoader(loadingManager);
   function loadTexture(path, repeatX, repeatY, colorTexture = false) {
     const texture = textureLoader.load(path, undefined, undefined, () => {
-      status.textContent = 'Some office materials could not load; navigation remains available.';
+      setStatus('materials');
       console.error(`Unable to load office texture: ${path}`);
     });
     texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
@@ -244,7 +414,7 @@ function createOffice(THREE) {
     parent.add(mesh);
     return mesh;
   }
-  function hotspot(key, position, label, viewPosition, viewTarget) {
+  function hotspot(key, position, viewPosition, viewTarget) {
     const group = new THREE.Group();
     group.position.set(...position);
     group.userData.destination = key;
@@ -254,37 +424,53 @@ function createOffice(THREE) {
     marker.className = 'marker';
     marker.type = 'button';
     marker.tabIndex = -1;
-    marker.textContent = label;
+    marker.textContent = markerLabels[key][language === 'ar' ? 1 : 0];
     marker.addEventListener('click', () => selectDestination(key));
     markers.append(marker);
     anchors[key] = { group, marker, markerWidth: marker.offsetWidth, position: new THREE.Vector3(...viewPosition), target: new THREE.Vector3(...viewTarget) };
     return group;
   }
+  const panelTranslations = {
+    '02 / THE JOURNEY': ['02 / الرحلة', 'مسيرة متجددة', '2006 / البرمجيات', '2022 / مؤسس', 'اليوم / هندسة الحلول'],
+    '03 / ALWAYS LEARNING': ['03 / التعلّم المستمر', 'التعليم', 'الذكاء الاصطناعي وتعلّم الآلة', 'نظم المعلومات', 'الفضول / الاستمرار'],
+    'THE WORKSPACE': ['مساحة العمل', 'البيانات / الذكاء الاصطناعي', 'تصميم هادف']
+  };
+  const panelRefreshers = [];
   function textPanel(parent, lines, width, height, x, y, z, color = '#9bffe9') {
     const surface = document.createElement('canvas');
     surface.width = 1024;
     surface.height = 512;
     const ctx = surface.getContext('2d');
-    ctx.fillStyle = '#0c2430';
-    ctx.fillRect(0, 0, surface.width, surface.height);
-    ctx.strokeStyle = '#397e7d';
-    ctx.lineWidth = 3;
-    ctx.strokeRect(12, 12, 1000, 488);
-    ctx.fillStyle = color;
-    ctx.font = 'bold 32px Arial';
-    ctx.fillText(lines[0], 58, 76);
-    ctx.fillStyle = '#d7f6f1';
-    ctx.font = 'bold 54px Arial';
-    ctx.fillText(lines[1], 58, 160);
-    ctx.font = '26px Arial';
-    ctx.fillStyle = '#8badb3';
-    lines.slice(2).forEach((line, index) => ctx.fillText(line, 58, 245 + index * 52));
-    for (let i = 0; i < 10; i += 1) {
-      ctx.fillStyle = i % 3 === 0 ? '#6fe9d3' : '#275b61';
-      ctx.fillRect(60 + i * 87, 430 - (i % 4) * 20, 52, 24 + (i % 4) * 20);
-    }
     const texture = new THREE.CanvasTexture(surface);
     texture.colorSpace = THREE.SRGBColorSpace;
+    function redraw() {
+      const arabic = language === 'ar';
+      const content = arabic ? panelTranslations[lines[0]] : lines;
+      ctx.direction = arabic ? 'rtl' : 'ltr';
+      ctx.textAlign = arabic ? 'right' : 'left';
+      const textX = arabic ? 966 : 58;
+      ctx.fillStyle = '#0c2430';
+      ctx.fillRect(0, 0, surface.width, surface.height);
+      ctx.strokeStyle = '#397e7d';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(12, 12, 1000, 488);
+      ctx.fillStyle = color;
+      ctx.font = 'bold 32px Arial';
+      ctx.fillText(content[0], textX, 76, 900);
+      ctx.fillStyle = '#d7f6f1';
+      ctx.font = 'bold 54px Arial';
+      ctx.fillText(content[1], textX, 160, 900);
+      ctx.font = '26px Arial';
+      ctx.fillStyle = '#8badb3';
+      content.slice(2).forEach((line, index) => ctx.fillText(line, textX, 245 + index * 52, 900));
+      for (let i = 0; i < 10; i += 1) {
+        ctx.fillStyle = i % 3 === 0 ? '#6fe9d3' : '#275b61';
+        ctx.fillRect(60 + i * 87, 430 - (i % 4) * 20, 52, 24 + (i % 4) * 20);
+      }
+      texture.needsUpdate = true;
+    }
+    panelRefreshers.push(redraw);
+    redraw();
     const panel = new THREE.Mesh(new THREE.PlaneGeometry(width, height), new THREE.MeshBasicMaterial({ map: texture }));
     panel.position.set(x, y, z);
     parent.add(panel);
@@ -309,7 +495,7 @@ function createOffice(THREE) {
     pmrem.dispose();
   }, undefined, (error) => {
     console.error('Unable to load office environment lighting:', error);
-    status.textContent = 'Some office materials could not load; navigation remains available.';
+    setStatus('materials');
   });
   const windowMaterial = new THREE.MeshBasicMaterial({ map: windowView, color: 0x829eaa });
   const windowPane = new THREE.Mesh(new THREE.PlaneGeometry(11.5, 4.2), windowMaterial);
@@ -320,16 +506,16 @@ function createOffice(THREE) {
   const ceilingLight = material(0xffe8c2, { emissive: 0xffc880, emissiveIntensity: 1.4 });
   box(scene, 3.6, 0.05, 0.12, ceilingLight, -1.4, 5.2, -1.5);
   box(scene, 3.6, 0.05, 0.12, ceilingLight, 2.4, 5.2, -1.5);
-  const career = hotspot('career', [-3.6, 0, -3.95], 'CAREER', [-2.4, 3.0, 2.2], [-3.6, 2.25, -3.9]);
+  const career = hotspot('career', [-3.6, 0, -3.95], [-2.4, 3.0, 2.2], [-3.6, 2.25, -3.9]);
   box(career, 2.5, 2.05, 0.18, metal, 0, 2.35, 0);
   textPanel(career, ['02 / THE JOURNEY', 'CAREER IN MOTION', '2006   /   SOFTWARE', '2022   /   FOUNDER', 'NOW     /   SOLUTION ENGINEERING'], 2.28, 1.82, 0, 2.35, 0.1);
 
-  const education = hotspot('education', [3.6, 0, -3.95], 'EDUCATION', [3.9, 3.1, 2.0], [3.6, 2.35, -3.9]);
+  const education = hotspot('education', [3.6, 0, -3.95], [3.9, 3.1, 2.0], [3.6, 2.35, -3.9]);
   box(education, 2.5, 2.05, 0.18, metal, 0, 2.35, 0);
   textPanel(education, ['03 / ALWAYS LEARNING', 'EDUCATION', 'AI & MACHINE LEARNING', 'INFORMATION SYSTEMS', 'CURIOSITY / CONTINUOUS'], 2.28, 1.82, 0, 2.35, 0.1, '#b8bcff');
 
   // Floating hologram and desk.
-  const skills = hotspot('skills', [-0.5, 0, -1.75], 'SKILLS + AI', [1.5, 3.4, 4.2], [-0.5, 1.8, -1.75]);
+  const skills = hotspot('skills', [-0.5, 0, -1.75], [1.5, 3.4, 4.2], [-0.5, 1.8, -1.75]);
   cylinder(skills, 0.75, 0.85, 0.2, metal, 0, 1.25, 0);
   cylinder(skills, 0.45, 0.45, 0.1, mint, 0, 1.38, 0);
   const holo = new THREE.Group();
@@ -404,7 +590,7 @@ function createOffice(THREE) {
       const size = bounds.getSize(new THREE.Vector3());
       const largestDimension = Math.max(size.x, size.y, size.z);
       if (!Number.isFinite(largestDimension) || largestDimension <= 0) {
-        status.textContent = 'Some furniture could not load; navigation remains available.';
+        setStatus('furniture');
         console.error(`Invalid office model dimensions: ${name}`);
         return;
       }
@@ -433,7 +619,7 @@ function createOffice(THREE) {
       parent.add(wrapper);
       if (replace) replace.visible = false;
     }, undefined, (error) => {
-      status.textContent = 'Some furniture could not load; navigation remains available.';
+      setStatus('furniture');
       console.error(`Unable to load office model ${name}:`, error);
     });
   }
@@ -466,7 +652,7 @@ function createOffice(THREE) {
     addFurniture('potted_plant_02', [-5.0, 0.05, -2.25], 1.9, 0, plant);
   }
 
-  const work = hotspot('work', [3.25, 0, 1.1], 'SELECTED WORK', [5.4, 3.0, 5.8], [3.25, 1.45, 1.1]);
+  const work = hotspot('work', [3.25, 0, 1.1], [5.4, 3.0, 5.8], [3.25, 1.45, 1.1]);
   const workTable = new THREE.Group();
   work.add(workTable);
   cylinder(workTable, 0.7, 0.7, 0.07, deskMaterial, 0, 0.65, 0);
@@ -484,7 +670,7 @@ function createOffice(THREE) {
   work.add(orbit);
   animated.push(orbit);
 
-  const about = hotspot('about', [2.2, 0, 2.4], 'THE PERSON', [1.7, 2.1, 5.5], [2.2, 1.15, 2.4]);
+  const about = hotspot('about', [2.2, 0, 2.4], [1.7, 2.1, 5.5], [2.2, 1.15, 2.4]);
   const avatarFallback = new THREE.Group();
   about.add(avatarFallback);
   const avatarMaterial = material(0x34434f, { metalness: 0, roughness: 0.9 });
@@ -508,7 +694,7 @@ function createOffice(THREE) {
       const leftArm = avatar.getObjectByName('LeftArm');
       const rightArm = avatar.getObjectByName('RightArm');
       if (!leftArm || !rightArm) {
-        avatarNote.textContent = 'Avatar unavailable; showing a temporary representation.';
+        setAvatarNote('avatarFallback');
         console.error('The avatar arm joints could not be found.');
         return;
       }
@@ -520,7 +706,7 @@ function createOffice(THREE) {
       const bounds = new THREE.Box3().setFromObject(avatar);
       const size = bounds.getSize(new THREE.Vector3());
       if (!Number.isFinite(size.y) || size.y <= 0) {
-        avatarNote.textContent = 'Avatar unavailable; showing a temporary representation.';
+        setAvatarNote('avatarFallback');
         console.error('Invalid avatar model dimensions.');
         return;
       }
@@ -536,11 +722,11 @@ function createOffice(THREE) {
       avatarFallback.visible = false;
       avatarNote.hidden = true;
     }, undefined, (error) => {
-      avatarNote.textContent = 'Avatar unavailable; showing a temporary representation.';
+      setAvatarNote('avatarFallback');
       console.error('Unable to load the 3D avatar:', error);
     });
   } else {
-    avatarNote.textContent = 'Avatar unavailable; use a web server to view the 3D model.';
+    setAvatarNote('avatarServer');
   }
 
   const raycaster = new THREE.Raycaster();
@@ -581,17 +767,55 @@ function createOffice(THREE) {
   let lastTime = 0;
   let frame;
   let assetsReady = false;
+  function moveCamera(position, target, onComplete) {
+    if (cameraTransition && cameraTransition.endPosition.equals(position) && cameraTransition.endTarget.equals(target)) {
+      cameraTransition.onComplete = onComplete;
+      return;
+    }
+    if (reducedMotion.matches) {
+      camera.position.copy(position);
+      cameraTarget.copy(target);
+      cameraTransition = null;
+      if (onComplete) onComplete();
+      return;
+    }
+    if (camera.position.distanceToSquared(position) < 0.000001 && cameraTarget.distanceToSquared(target) < 0.000001) {
+      cameraTransition = null;
+      if (onComplete) onComplete();
+      return;
+    }
+    cameraTransition = {
+      startPosition: camera.position.clone(),
+      startTarget: cameraTarget.clone(),
+      endPosition: position.clone(),
+      endTarget: target.clone(),
+      progress: 0,
+      onComplete
+    };
+  }
   loadingManager.onLoad = () => {
     if (!sceneWrap.classList.contains('is-loading')) return;
     assetsReady = true;
     render(performance.now());
   };
   function render(time) {
-    const delta = Math.min((time - (lastTime || time)) / 1000, 0.05);
+    const elapsed = Math.max(0, (time - (lastTime || time)) / 1000);
+    const delta = Math.min(elapsed, 0.05);
     lastTime = time;
-    const blend = reducedMotion.matches ? 1 : 1 - Math.exp(-4 * delta);
-    camera.position.lerp(destinationPosition, blend);
-    cameraTarget.lerp(destinationTarget, blend);
+    if (cameraTransition) {
+      cameraTransition.progress = reducedMotion.matches ? 1 : Math.min(1, cameraTransition.progress + elapsed / 2.2);
+      const progress = cameraTransition.progress;
+      const eased = progress * progress * (3 - 2 * progress);
+      camera.position.lerpVectors(cameraTransition.startPosition, cameraTransition.endPosition, eased);
+      camera.position.z += Math.sin(Math.PI * eased) * 0.8;
+      camera.position.y += Math.sin(Math.PI * eased) * 0.25;
+      cameraTarget.lerpVectors(cameraTransition.startTarget, cameraTransition.endTarget, eased);
+      if (progress === 1) {
+        const onComplete = cameraTransition.onComplete;
+        cameraTransition = null;
+        if (onComplete) onComplete();
+      }
+    }
     camera.lookAt(cameraTarget);
     if (!reducedMotion.matches) {
       animated.forEach((item, index) => { item.rotation.y += delta * (index ? -0.3 : 0.4); });
@@ -616,8 +840,8 @@ function createOffice(THREE) {
     if (sceneWrap.classList.contains('is-loading')) {
       sceneLoading.hidden = true;
       sceneWrap.classList.remove('is-loading');
-      if (status.textContent === 'Loading the office…') {
-        status.textContent = '3D OFFICE / SELECT AN OBJECT OR DESTINATION';
+      if (statusMessage === 'loading') {
+        setStatus('ready');
       }
     }
     if (!document.hidden) frame = window.requestAnimationFrame(render);
@@ -639,19 +863,25 @@ function createOffice(THREE) {
     sceneWrap.classList.remove('is-loading');
     avatarNote.hidden = true;
     sceneController = null;
-    status.textContent = '3D view interrupted. Use the destinations below to explore.';
+    setStatus('interrupted');
+    showDestination();
     console.error('The interactive office lost its WebGL context.');
   });
   document.addEventListener('visibilitychange', visibilityChanged);
   return {
-    focus(key) {
-      destinationPosition = anchors[key].position.clone();
-      destinationTarget = anchors[key].target.clone();
+    translate() {
+      Object.entries(anchors).forEach(([key, anchor]) => {
+        anchor.marker.textContent = markerLabels[key][language === 'ar' ? 1 : 0];
+        anchor.markerWidth = anchor.marker.offsetWidth;
+      });
+      panelRefreshers.forEach((redraw) => redraw());
+    },
+    focus(key, onComplete) {
+      moveCamera(anchors[key].position, anchors[key].target, onComplete);
       resize();
     },
     reset() {
-      destinationPosition = defaultPosition.clone();
-      destinationTarget = defaultTarget.clone();
+      moveCamera(defaultPosition, defaultTarget);
       resize();
     }
   };
@@ -661,11 +891,11 @@ try {
   if (!window.THREE) throw new Error('The 3D library could not be loaded.');
   sceneController = createOffice(window.THREE);
   if (!window.THREE.GLTFLoader || location.protocol === 'file:') {
-    status.textContent = 'Detailed furniture and avatar unavailable. Use a web server to view the full office.';
+    setStatus('server');
   }
 } catch (error) {
   console.error('Unable to start the interactive office:', error);
-  status.textContent = '3D view unavailable. Use the destinations below to explore.';
+  setStatus('unavailable');
   canvas.hidden = true;
   sceneLoading.hidden = true;
   sceneWrap.classList.remove('is-loading');

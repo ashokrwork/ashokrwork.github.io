@@ -11,8 +11,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #9cffe9;outline-offset:4p
 .brand{display:flex;align-items:center;gap:12px;font-size:10px;font-weight:700;letter-spacing:.13em;line-height:1.3}
 .brand-icon{font-size:30px;font-weight:300;letter-spacing:-.25em;padding-right:.22em}.brand-icon span,.mint{color:#8af5df}
 .topbar-title{margin-left:22px;padding-left:28px;border-left:1px solid rgba(157,201,218,.25);font-size:10px;letter-spacing:.14em;color:#d4e5e9;font-weight:700}
-.topbar-title span{color:#7d9ba7;font-weight:400}
-.classic-link{margin-left:auto;padding:12px 16px;border:1px solid rgba(157,201,218,.35);color:#e2f5f2;font-size:12px;font-weight:600;white-space:nowrap;transition:border-color .2s,background .2s}
+.topbar-title span:last-child{color:#7d9ba7;font-weight:400}
+.experience-language{margin-left:auto;padding:10px;border:0;background:transparent;color:#9dffea;font-size:12px;cursor:pointer}
+.classic-link{padding:12px 16px;border:1px solid rgba(157,201,218,.35);color:#e2f5f2;font-size:12px;font-weight:600;white-space:nowrap;transition:border-color .2s,background .2s}
 .classic-link:hover{border-color:#8af5df;background:rgba(138,245,223,.08)}
 main{position:relative;min-height:calc(100vh - 86px);min-height:calc(100dvh - 86px);isolation:isolate;overflow:hidden}
 .scene-wrap{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 60% 50%,#1d3345 0,#0e1c2b 40%,#080d19 78%)}
@@ -41,7 +42,9 @@ h1{font-size:clamp(46px,5.3vw,82px);letter-spacing:-.065em;line-height:1.02;font
 h1 em{color:#8af5df;font-style:normal}
 .intro>p:not(.eyebrow){max-width:280px;color:#c0d5da;font-size:15px;line-height:1.7}
 .intro .hint{margin-top:28px;color:#9eb9c4!important;font-size:11px!important;letter-spacing:.02em}
-.hint span{color:#8af5df;padding-right:6px}
+.hint span:first-child{color:#8af5df;padding-right:6px}
+.travel-notice{position:absolute;z-index:3;top:8%;right:5%;margin:0;padding:12px 16px;border:1px solid rgba(169,227,222,.32);background:rgba(11,25,38,.85);color:#c6f9ee;font-size:12px;pointer-events:none}
+.travel-notice[hidden]{display:none}
 .detail{position:absolute;z-index:4;right:5%;top:50%;transform:translateY(-56%);width:min(390px,35vw);max-height:calc(100% - 190px);overflow:auto;padding:32px;background:rgba(11,25,38,.91);border:1px solid rgba(169,227,222,.32);box-shadow:0 26px 90px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.07);backdrop-filter:blur(20px)}
 .detail[hidden]{display:none}
 .detail-close{position:sticky;float:right;top:0;z-index:1;border:0;background:#0b1926;color:#bad7dc;font-size:27px;line-height:1;cursor:pointer}
@@ -63,12 +66,19 @@ h1 em{color:#8af5df;font-style:normal}
 .destinations{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid rgba(157,201,218,.28);background:rgba(8,19,30,.86);backdrop-filter:blur(18px)}
 .destinations button{display:flex;align-items:center;gap:12px;min-height:58px;padding:12px 17px;border:0;border-right:1px solid rgba(157,201,218,.2);background:transparent;color:#d7e9eb;font-size:12px;font-weight:600;text-align:left;cursor:pointer;transition:background .2s,color .2s}
 .destinations button:last-child{border-right:0}
-.destinations button span{color:#7a9da7;font-size:10px}
+.destinations button span:first-child{color:#7a9da7;font-size:10px}
 .destinations button:hover,.destinations button[aria-pressed="true"]{background:rgba(138,245,223,.14);color:#adffed}
-.destinations button[aria-pressed="true"] span{color:#8af5df}
+.destinations button[aria-pressed="true"] span:first-child{color:#8af5df}
 .scene-status,.avatar-note{position:absolute;z-index:2;bottom:4px;margin:0;color:#9ab7bf;font-size:10px;letter-spacing:.04em}
 .scene-status{left:5%}.avatar-note{right:5%;text-align:right}
 .no-script{position:fixed;z-index:10;inset:auto 1rem 1rem;padding:1rem;background:#102234;color:#fff}.no-script a{text-decoration:underline}
+[dir="rtl"] .topbar{direction:ltr}
+[dir="rtl"] .topbar-title,[dir="rtl"] .classic-link{direction:rtl}
+[dir="rtl"] .intro,[dir="rtl"] .detail,[dir="rtl"] .explore{direction:rtl;text-align:right}
+[dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] .eyebrow,[dir="rtl"] .detail-index,[dir="rtl"] .explore-heading,[dir="rtl"] .marker{letter-spacing:normal}
+[dir="rtl"] .detail-close{float:left}
+[dir="rtl"] .destinations button{text-align:right}
+[dir="rtl"] .scene-status{direction:rtl;text-align:right}
 @media(max-width:850px){
   .topbar-title{display:none}
   .intro{width:min(340px,43%);left:5%}
@@ -78,7 +88,7 @@ h1 em{color:#8af5df;font-style:normal}
 @media(max-width:600px){
   .topbar{height:68px;padding:0 5%}
   main{min-height:calc(100dvh - 68px)}
-  .scene-wrap{top:clamp(110px,22dvh,180px);bottom:auto;height:min(100vw,calc(100% - 225px))}
+  .scene-wrap{top:clamp(110px,22dvh,180px);bottom:auto;height:min(100vw,calc(100% - 225px));transition:top 1.2s cubic-bezier(.42,0,.2,1)}
   .scene-wrap.is-focused{top:0}
   .brand-icon{font-size:26px}
   .classic-link{padding:10px;font-size:11px}
@@ -88,6 +98,7 @@ h1 em{color:#8af5df;font-style:normal}
   .intro>p:not(.eyebrow){font-size:13px;max-width:290px}
   .intro .hint{margin-top:12px;font-size:10px!important}
   .marker{font-size:9px}
+  .travel-notice{top:12px;right:4%;font-size:11px}
   .detail{top:auto;bottom:145px;right:4%;left:4%;width:auto;max-height:min(38dvh,calc(100% - 170px));transform:none;padding:22px;background:rgba(11,25,38,.95)}
   .detail h2{font-size:29px;margin:12px 0}
   .detail-description,.detail-list{font-size:13px;line-height:1.5}
@@ -99,7 +110,8 @@ h1 em{color:#8af5df;font-style:normal}
   .explore-heading span:last-child{display:none}
   .destinations{grid-template-columns:repeat(5,minmax(0,1fr))}
   .destinations button{display:block;min-height:56px;padding:7px 4px;font-size:10px;text-align:center;line-height:1.2}
-  .destinations button span{display:block;margin-bottom:5px;font-size:9px}
+  .destinations button span:first-child{display:block;margin-bottom:5px;font-size:9px}
+  [dir="rtl"] .destinations button{text-align:center}
   .scene-status,.avatar-note{left:4%;right:4%;text-align:left;font-size:9px}
   .scene-status{bottom:18px}
   .avatar-note{bottom:4px}

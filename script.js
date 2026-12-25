@@ -1,3 +1,20 @@
+window.addEventListener('pageshow', (event) => {
+  let returnLanguage;
+  try {
+    returnLanguage = sessionStorage.getItem('office-return-language');
+    sessionStorage.removeItem('office-return-language');
+  } catch (error) {
+    console.warn('Could not restore the office language for browser navigation:', error);
+    return;
+  }
+  const navigation = performance.getEntriesByType('navigation')[0];
+  if ((event.persisted || (navigation && navigation.type === 'back_forward')) &&
+      (returnLanguage === 'ar' || returnLanguage === 'en') &&
+      returnLanguage !== document.documentElement.lang) {
+    window.location.replace(document.querySelector('.language-switch').href);
+  }
+});
+
 const year = document.getElementById('year');
 if (year) {
   year.textContent = new Date().getFullYear();

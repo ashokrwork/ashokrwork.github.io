@@ -8,17 +8,18 @@
   <meta name="description" content="Explore Ahmed Shokr's career, skills, education and work in an interactive 3D office.">
   <title>Ahmed Shokr — The Interactive Office</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="experience.css?v=7">
+  <link rel="stylesheet" href="experience.css?v=10">
   <script src="vendor/three.min.js" defer></script>
   <script src="vendor/GLTFLoader.js" defer></script>
-  <script src="experience.js?v=13" defer></script>
+  <script src="experience.js?v=16" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#explore">Skip to explore menu</a>
+  <a class="skip-link" href="#explore" data-ar="انتقل إلى قائمة الاستكشاف">Skip to explore menu</a>
   <header class="topbar">
     <a class="brand" href="index.html" aria-label="Ahmed Shokr, traditional website"><span class="brand-icon">A<span>S</span></span><span>AHMED<br>SHOKR<span class="mint">.</span></span></a>
-    <span class="topbar-title">THE INTERACTIVE OFFICE <span>/ EXPERIMENT 01</span></span>
-    <a class="classic-link" href="index.html"><span aria-hidden="true">←</span> <span>Traditional site</span></a>
+    <span class="topbar-title"><span data-ar="المكتب التفاعلي">THE INTERACTIVE OFFICE</span> <span data-ar="/ التجربة 01">/ EXPERIMENT 01</span></span>
+    <button class="experience-language" type="button" lang="ar">العربية</button>
+    <a class="classic-link" href="index.html"><span aria-hidden="true">←</span> <span data-ar="الموقع التقليدي">Traditional site</span></a>
   </header>
 
   <main>
@@ -28,17 +29,18 @@
       <div id="markers" class="markers" aria-hidden="true"></div>
       <div class="scene-loading" id="scene-loading" aria-hidden="true">
         <span class="loading-ring"></span>
-        <span>PREPARING THE 3D OFFICE</span>
+        <span data-ar="جارٍ تجهيز المكتب ثلاثي الأبعاد">PREPARING THE 3D OFFICE</span>
       </div>
     </div>
 
     <section class="intro" id="scene-intro" aria-labelledby="page-title">
-      <p class="eyebrow"><span class="live-dot"></span> A DIFFERENT WAY TO EXPLORE</p>
-      <h1 id="page-title">Step inside<br><em>my world.</em></h1>
-      <p>An interactive space for the ideas, experiences and people behind the work.</p>
-      <p class="hint"><span aria-hidden="true">✳</span> Choose a destination below or select an object in the office.</p>
+      <p class="eyebrow"><span class="live-dot"></span> <span data-ar="طريقة مختلفة للاستكشاف">A DIFFERENT WAY TO EXPLORE</span></p>
+      <h1 id="page-title"><span data-ar="ادخل إلى">Step inside</span><br><em data-ar="عالمي.">my world.</em></h1>
+      <p data-ar="مساحة تفاعلية للأفكار والخبرات والأشخاص وراء العمل.">An interactive space for the ideas, experiences and people behind the work.</p>
+      <p class="hint"><span aria-hidden="true">✳</span> <span data-ar="اختر وجهة أدناه أو عنصرًا داخل المكتب.">Choose a destination below or select an object in the office.</span></p>
     </section>
 
+    <p class="travel-notice" id="travel-notice" role="status" hidden></p>
     <aside class="detail" id="detail" aria-labelledby="detail-title" hidden>
       <button class="detail-close" type="button" aria-label="Back to office">×</button>
       <p class="detail-index" id="detail-index"></p>
@@ -47,17 +49,17 @@
       <p class="detail-description" id="detail-description"></p>
       <ul class="detail-list" id="detail-list"></ul>
       <a class="detail-link" id="detail-link" href="index.html">Explore more <span aria-hidden="true">↗</span></a>
-      <button class="back-button" type="button"><span aria-hidden="true">←</span> Back to the office</button>
+      <button class="back-button" type="button"><span aria-hidden="true">←</span> <span data-ar="العودة إلى المكتب">Back to the office</span></button>
     </aside>
 
     <nav class="explore" id="explore" aria-label="Explore the office">
-      <div class="explore-heading"><span>EXPLORE THE SPACE</span><span>SELECT A DESTINATION <span aria-hidden="true">↗</span></span></div>
+      <div class="explore-heading"><span data-ar="استكشف المكان">EXPLORE THE SPACE</span><span><span data-ar="اختر وجهة">SELECT A DESTINATION</span> <span aria-hidden="true">↗</span></span></div>
       <div class="destinations">
-        <button type="button" data-destination="about" aria-pressed="false"><span>01</span> The person</button>
-        <button type="button" data-destination="career" aria-pressed="false"><span>02</span> Career</button>
-        <button type="button" data-destination="education" aria-pressed="false"><span>03</span> Education</button>
-        <button type="button" data-destination="skills" aria-pressed="false"><span>04</span> Skills</button>
-        <button type="button" data-destination="work" aria-pressed="false"><span>05</span> Selected work</button>
+        <button type="button" data-destination="about" aria-pressed="false"><span>01</span> <span data-ar="من أنا">The person</span></button>
+        <button type="button" data-destination="career" aria-pressed="false"><span>02</span> <span data-ar="المسيرة">Career</span></button>
+        <button type="button" data-destination="education" aria-pressed="false"><span>03</span> <span data-ar="التعليم">Education</span></button>
+        <button type="button" data-destination="skills" aria-pressed="false"><span>04</span> <span data-ar="المهارات">Skills</span></button>
+        <button type="button" data-destination="work" aria-pressed="false"><span>05</span> <span data-ar="أعمال مختارة">Selected work</span></button>
       </div>
     </nav>
     <p class="scene-status" id="scene-status" role="status">Loading the office…</p>

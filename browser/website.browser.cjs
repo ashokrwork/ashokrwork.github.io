@@ -50,7 +50,7 @@ test('the office banner works on both language pages at desktop and mobile width
       await page.goto(route);
       const banner = page.locator('.experience-invite');
       await expect(banner).toBeVisible();
-      await expect(banner).toHaveAttribute('href', route === '/' ? 'experience.html' : '../experience.html');
+      await expect(banner).toHaveAttribute('href', route === '/' ? 'experience.html?lang=en' : '../experience.html?lang=ar');
       if (route === '/ar/') await expect(banner).toContainText('باللغة الإنجليزية');
       const layout = await banner.evaluate((element) => {
         const bannerRect = element.getBoundingClientRect();
