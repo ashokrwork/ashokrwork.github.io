@@ -390,11 +390,34 @@ test('website-building article has matching bilingual navigation and metadata', 
   }
 });
 
+test('agentic enterprise article has bilingual routes and excludes the LinkedIn draft', () => {
+  const slug = 'when-software-gets-a-new-kind-of-user';
+  const enUrl = `https://shokr.io/blog/${slug}/`;
+  const arUrl = `https://shokr.io/ar/blog/${slug}/`;
+  for (const [prefix, lang, canonical, otherPath] of [
+    ['', 'en', enUrl, `/ar/blog/${slug}/`],
+    ['ar', 'ar', arUrl, `/blog/${slug}/`]
+  ]) {
+    const html = fs.readFileSync(path.join(__dirname, '..', prefix, 'blog', slug, 'index.html'), 'utf8');
+    const index = fs.readFileSync(path.join(__dirname, '..', prefix, 'blog', 'index.html'), 'utf8');
+    assert.ok(html.includes(`rel="canonical" href="${canonical}"`));
+    assert.ok(html.includes(`hreflang="en" href="${enUrl}"`));
+    assert.ok(html.includes(`hreflang="ar" href="${arUrl}"`));
+    assert.ok(html.includes(`href="${otherPath}" lang="${lang === 'en' ? 'ar' : 'en'}"`));
+    assert.ok(index.includes(`href="/${prefix ? prefix + '/' : ''}blog/${slug}/"`));
+    assert.match(html, new RegExp(`<article id="article-${lang}"[^>]*>\\s*<header`));
+    assert.doesNotMatch(html, /review-package|LinkedIn draft|Proposed first comment/);
+    assert.match(html, /src="\/favicon\.svg"/);
+  }
+});
+
 test('all public page types load the shared analytics consent interface', () => {
   for (const file of [
     'index.html', 'ar/index.html', 'experience.html', 'blog/index.html', 'ar/blog/index.html',
     'blog/building-my-website-with-github-copilot/index.html',
-    'ar/blog/building-my-website-with-github-copilot/index.html'
+    'ar/blog/building-my-website-with-github-copilot/index.html',
+    'blog/when-software-gets-a-new-kind-of-user/index.html',
+    'ar/blog/when-software-gets-a-new-kind-of-user/index.html'
   ]) {
     const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
     assert.match(html, /href="\/analytics-consent\.css\?v=1"/, file);

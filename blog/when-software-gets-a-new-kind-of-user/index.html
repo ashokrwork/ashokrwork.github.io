@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d19">
+  <meta name="description" content="A journey through AI agents, MCP, enterprise governance and the economics of software.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' blob: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' blob: https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; form-action 'none'">
+  <title>When software gets a new kind of user — Ahmed Shokr</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://shokr.io/blog/when-software-gets-a-new-kind-of-user/">
+  <link rel="alternate" hreflang="en" href="https://shokr.io/blog/when-software-gets-a-new-kind-of-user/">
+  <link rel="alternate" hreflang="ar" href="https://shokr.io/ar/blog/when-software-gets-a-new-kind-of-user/">
+  <link rel="alternate" hreflang="x-default" href="https://shokr.io/blog/when-software-gets-a-new-kind-of-user/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://shokr.io/blog/when-software-gets-a-new-kind-of-user/">
+  <meta property="og:title" content="When software gets a new kind of user — Ahmed Shokr">
+  <meta property="og:description" content="A journey through AI agents, MCP, enterprise governance and the economics of software.">
+  <meta property="og:image" content="https://shokr.io/social-preview-v2.png">
+  <meta property="og:image:alt" content="Ahmed Shokr — People, data and AI.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/blog.css?v=2">
+  <link rel="stylesheet" href="/blog/when-software-gets-a-new-kind-of-user/article.css">
+  <noscript><link rel="stylesheet" href="/blog/when-software-gets-a-new-kind-of-user/no-script.css"></noscript>
+  <link rel="stylesheet" href="/analytics-consent.css?v=1">
+  <script src="/analytics-consent.js?v=1" defer></script>
+  <script src="/vendor/three.min.js" defer></script>
+  <script src="/vendor/GLTFLoader.js" defer></script>
+  <script src="/blog/when-software-gets-a-new-kind-of-user/article.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#article">Skip to the article</a>
+  <header class="topbar blog-header">
+    <a class="brand blog-brand" href="/" aria-label="Ahmed Shokr, home"><img src="/favicon.svg" width="38" height="38" alt=""><span>AHMED<br>SHOKR<span class="mint">.</span></span></a>
+    <span class="top-label">AN INTERACTIVE ESSAY</span>
+    <nav class="top-actions blog-nav" aria-label="Article navigation">
+      <a href="/blog/">Blog</a>
+      <a href="#article" data-en="Read the article" data-ar="اقرأ المقال">Read the article</a>
+      <button id="motion" type="button">Pause motion</button>
+      <a id="language" href="/ar/blog/when-software-gets-a-new-kind-of-user/" lang="ar" hreflang="ar">العربية</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="experience" aria-labelledby="hero-title">
+      <div class="scene-wrap">
+        <canvas id="scene" aria-hidden="true"></canvas>
+        <div class="scene-shade" aria-hidden="true"></div>
+        <p id="scene-status" class="scene-status" role="status">Preparing the 3D scene…</p>
+        <div class="scene-tag" aria-hidden="true"><span>AN EXPERIMENT IN ENTERPRISE AI</span><span>01 — 04</span></div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> <span data-en="PEOPLE / SOFTWARE / AI" data-ar="الإنسان / البرمجيات / الذكاء الاصطناعي">PEOPLE / SOFTWARE / AI</span></p>
+        <h1 id="hero-title"><span data-en="Software has a" data-ar="للبرمجيات">Software has a</span><br><em data-en="new passenger." data-ar="راكب جديد.">new passenger.</em></h1>
+        <p class="hero-lead" data-en="A journey from clicking through software to working alongside AI agents—and the trust and economics that must travel with them." data-ar="رحلة من استخدام البرمجيات بالنقر على شاشاتها إلى العمل مع وكلاء الذكاء الاصطناعي، وما يصاحبها من أسئلة حول الثقة والتكلفة.">A journey from clicking through software to working alongside AI agents—and the trust and economics that must travel with them.</p>
+        <a class="hero-link" href="#article"><span data-en="READ THE STORY" data-ar="اقرأ القصة">READ THE STORY</span> <span aria-hidden="true">↘</span></a>
+        <p class="hero-hint"><span aria-hidden="true">✳</span> <span data-en="Choose a chapter to explore the scene." data-ar="اختر فصلًا لاستكشاف المشهد.">Choose a chapter to explore the scene.</span></p>
+      </div>
+
+      <aside class="chapter-card" aria-live="polite">
+        <p class="chapter-index" id="chapter-index">01 / THE HUMAN INTERFACE</p>
+        <h2 id="chapter-title">Hands on the wheel.</h2>
+        <p id="chapter-description">A person uses the interface to direct each step. The software does the work, but the journey passes through human controls.</p>
+        <p class="chapter-note" id="chapter-note">AN ANALOGY, NOT A PERFORMANCE COMPARISON</p>
+      </aside>
+
+      <nav class="chapters" aria-label="Explore the story">
+        <div class="chapters-heading"><span data-en="EXPLORE THE STORY" data-ar="استكشف القصة">EXPLORE THE STORY</span><span data-en="SELECT A CHAPTER ↗" data-ar="اختر فصلًا ↖">SELECT A CHAPTER ↗</span></div>
+        <div class="chapter-buttons">
+          <button type="button" data-chapter="0" aria-pressed="true"><span>01</span> <span data-en="The interface" data-ar="الواجهة">The interface</span></button>
+          <button type="button" data-chapter="1" aria-pressed="false"><span>02</span> <span data-en="The agent" data-ar="الوكيل">The agent</span></button>
+          <button type="button" data-chapter="2" aria-pressed="false"><span>03</span> <span data-en="The connection" data-ar="الاتصال">The connection</span></button>
+          <button type="button" data-chapter="3" aria-pressed="false"><span>04</span> <span data-en="Trust & value" data-ar="الثقة والقيمة">Trust & value</span></button>
+        </div>
+      </nav>
+    </section>
+
+    <section class="article-shell" id="article">
+      <div class="article-label"><span>THE ESSAY</span><span></span><span>ENGLISH / العربية</span></div>
+      <article id="article-en" class="article post-content" lang="en">
+        <header class="article-header post-header">
+          <p class="eyebrow">PEOPLE / AI / ENTERPRISE</p>
+          <h2>When software gets a <em>new kind of user.</em></h2>
+          <p class="byline post-meta">AHMED SHOKR <span>·</span> <time datetime="2026-12-26">26 December 2026</time></p>
+          <p class="standfirst">AI agents are becoming participants in enterprise software. The question is not only what they can do—it is how we give them access, measure their work, and keep people accountable.</p>
+        </header>
+        <p>Imagine getting into a car. In one journey, you turn the wheel, watch the road, and make each adjustment yourself. In another, you describe where you want to go and a capable system assists with parts of the journey. You still decide the destination, set the boundaries, and remain responsible for the outcome.</p>
+        <p>It is not a perfect comparison, but it helps me think about a change taking place in enterprise software. For years, we designed the experience primarily around people navigating screens. Increasingly, we are also designing for software agents that can use capabilities on a person’s behalf.</p>
+        <p>That does not mean the interface disappears—or that the person should leave the driver’s seat without a plan. It means there is another way to reach the same destination.</p>
+
+        <h3>One platform. More than one way in.</h3>
+        <p>A human might open an application, search for a customer, review an account and prepare a summary. An agent could help with the same task by requesting relevant information from approved tools and returning a proposed summary for review.</p>
+        <p>This kind of software-to-software interaction is not new. APIs and headless architectures have long made application capabilities available independently of a particular screen. What is changing is that an AI application can use those capabilities as part of a task, selecting actions and working with the results in context.</p>
+        <p><strong>Headless does not mean humanless.</strong> It means the capability is not tied to a single interface. A well-designed enterprise can support both the person using a screen and the agent working through an approved connection.</p>
+
+        <h3>Where MCP fits—and where it does not</h3>
+        <p>Model Context Protocol (MCP) is an open protocol for connecting AI applications with tools and context. In our car analogy, think of it as a standardized connection to available controls—not the engine, the driver, or the rules of the road.</p>
+        <p>An AI application uses an MCP client to connect to a server that exposes capabilities. The agent can request a supported tool, receive a result, and use that result in the task. The details depend on the application and server; an agent can also use APIs without MCP.</p>
+        <p>MCP does not itself make an agent intelligent, guarantee a correct answer, or provide complete enterprise governance. Standardizing a connection is useful. Deciding <em>who</em> may do <em>what</em>, and under which conditions, remains an architectural and organizational responsibility. <a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture" target="_blank" rel="noopener noreferrer">Explore the MCP architecture ↗</a></p>
+
+        <h3>A new user changes the economics</h3>
+        <p>Traditional SaaS conversations often start with seats: how many people need access? That question still matters. But when agents interact with software, it is no longer the only question.</p>
+        <p>Some products charge for usage—such as credits, actions, or conversations. Others charge for a defined outcome, or combine a subscription with consumption. These approaches already coexist with user licensing; no single model has won.</p>
+        <p>Consider a simple illustration: 100 business tasks lead to 1,000 tool calls, including retries. A contract charging per call tells a different cost story from one charging per completed task. Neither number, by itself, tells us whether the outcome was useful.</p>
+        <p>The bill can also cross more than one provider. An organization might pay for the agent’s processing and separately for the application’s API or transactions. Leaders need to understand the full journey: what is metered, how retries and failures are treated, what an “outcome” means, and where costs accumulate.</p>
+        <p>There is evidence of this mix in the market: <a href="https://www.salesforce.com/agentforce/pricing/" target="_blank" rel="noopener noreferrer">Salesforce describes user licensing and consumption options</a>, <a href="https://azure.microsoft.com/en-us/pricing/details/copilot-studio/" target="_blank" rel="noopener noreferrer">Microsoft meters Copilot Studio credits</a>, and <a href="https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-outcomes" target="_blank" rel="noopener noreferrer">Intercom defines particular billable outcomes</a>. Their terms differ and can change. They are examples, not proof that seat pricing will disappear.</p>
+
+        <h3>The enterprise must be ready for the new passenger</h3>
+        <p>More ways into software create more opportunities—and more responsibility. Before expanding agent access, I believe organizations should be able to answer five practical questions:</p>
+        <ol>
+          <li><strong>Identity and delegation:</strong> Which agent is acting, and for whom?</li>
+          <li><strong>Permission:</strong> Which data and actions are allowed for this task, and can access be revoked?</li>
+          <li><strong>Oversight:</strong> Which decisions need human approval, and how will people see enough context to make it meaningful?</li>
+          <li><strong>Accountability:</strong> Can we trace the request, actions, results and exceptions—and correct an unintended change?</li>
+          <li><strong>Economics:</strong> What is charged across providers, including retries and failed work, and who owns the budget?</li>
+        </ol>
+        <p>Controls should reflect risk: reading a public document is not the same as changing a customer record or authorizing a payment. Policy must also live outside the agent’s reasoning; asking an AI to obey a rule is not a substitute for enforcing it. <a href="https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems" target="_blank" rel="noopener noreferrer">NIST’s proposed agent-identity design tenets</a> offer a useful starting point.</p>
+
+        <h3>Prepare for the journey, not just the demo</h3>
+        <p>I do not think every SaaS contract will become an agent subscription, or every workflow should become autonomous. But I do think enterprises should prepare for more agent interactions and the hybrid commercial models that may accompany them.</p>
+        <p>Start with a bounded use case. Map the systems and data involved. Give the agent only the access it needs. Define where a person reviews an action. Measure useful outcomes alongside calls, cost, failures and exceptions. Then take those facts into the next architecture and procurement conversation.</p>
+        <p><strong>The opportunity is not to remove people from the journey. It is to give them better ways to direct it—with software that is accessible to agents and governed by design.</strong></p>
+      </article>
+
+      <article id="article-ar" class="article post-content" lang="ar" dir="rtl" hidden>
+        <header class="article-header">
+          <p class="eyebrow">الإنسان / الذكاء الاصطناعي / المؤسسات</p>
+          <h2>عندما يصبح للبرمجيات <em>نوع جديد من المستخدمين.</em></h2>
+          <p class="byline">أحمد شكر <span>·</span> <time datetime="2026-12-26">٢٦ ديسمبر ٢٠٢٦</time></p>
+          <p class="standfirst">أصبح وكلاء الذكاء الاصطناعي مشاركين في استخدام البرمجيات المؤسسية. والسؤال لا يتعلق فقط بما يستطيعون فعله، بل بكيفية منحهم الصلاحيات وقياس عملهم والحفاظ على مساءلة الإنسان.</p>
+        </header>
+        <p>تخيل أنك تستقل سيارة. في رحلة، تمسك بالمقود وتراقب الطريق وتجري كل تعديل بنفسك. وفي أخرى، تحدد وجهتك ويساعدك نظام قادر في أجزاء من الرحلة. تظل أنت من يحدد الوجهة والحدود والمسؤول عن النتيجة.</p>
+        <p>التشبيه ليس كاملًا، لكنه يساعدني على تصور تحول تشهده البرمجيات المؤسسية. صممنا التجربة لسنوات حول أشخاص يتنقلون بين الشاشات. واليوم نصمم أيضًا لوكلاء برمجيين يمكنهم استخدام قدرات الأنظمة بالنيابة عن الإنسان.</p>
+        <p>هذا لا يعني اختفاء الواجهة، ولا أن يترك الإنسان المقود دون خطة. بل يعني وجود طريق آخر للوصول إلى الوجهة نفسها.</p>
+
+        <h3>منصة واحدة، وأكثر من طريق للوصول</h3>
+        <p>قد يفتح شخص تطبيقًا للبحث عن عميل، ومراجعة حسابه، وإعداد ملخص. ويمكن لوكيل أن يساعد في المهمة نفسها بطلب المعلومات المناسبة من أدوات معتمدة، ثم يعرض ملخصًا مقترحًا للمراجعة.</p>
+        <p>التواصل بين الأنظمة ليس جديدًا. فقد أتاحت واجهات برمجة التطبيقات والمعماريات المستقلة عن الواجهة قدرات التطبيقات بعيدًا عن شاشة بعينها. الجديد هو قدرة تطبيقات الذكاء الاصطناعي على استخدام هذه القدرات ضمن مهمة، واختيار إجراءات والتعامل مع نتائجها في سياق العمل.</p>
+        <p><strong>الاستقلال عن الواجهة لا يعني الاستغناء عن الإنسان.</strong> بل يعني أن القدرة ليست محصورة في واجهة واحدة. ويمكن للمؤسسة أن تدعم الشخص الذي يعمل عبر الشاشة والوكيل الذي يعمل عبر اتصال معتمد.</p>
+
+        <h3>أين يأتي دور MCP؟ وأين تنتهي حدوده؟</h3>
+        <p>بروتوكول سياق النماذج (MCP) بروتوكول مفتوح يربط تطبيقات الذكاء الاصطناعي بالأدوات والسياق. وفي تشبيه السيارة، يمكن اعتباره اتصالًا موحدًا بعناصر التحكم المتاحة، لا المحرك ولا السائق ولا قواعد الطريق.</p>
+        <p>يستخدم تطبيق الذكاء الاصطناعي عميل MCP للاتصال بخادم يتيح قدرات معينة. يمكن للوكيل طلب أداة مدعومة، واستلام النتيجة، واستخدامها في المهمة. وتختلف التفاصيل حسب التطبيق والخادم، كما يمكن للوكيل استخدام واجهات برمجة التطبيقات من دون MCP.</p>
+        <p>لا يجعل MCP الوكيل ذكيًا بذاته، ولا يضمن صحة الإجابة، ولا يوفر حوكمة مؤسسية متكاملة تلقائيًا. توحيد الاتصال مفيد، لكن تحديد <em>من</em> يستطيع فعل <em>ماذا</em> وتحت أي شروط يظل مسؤولية معمارية وتنظيمية. <a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture" target="_blank" rel="noopener noreferrer">المزيد عن معمارية MCP — بالإنجليزية ↗</a></p>
+
+        <h3>المستخدم الجديد يغير حسابات التكلفة</h3>
+        <p>تبدأ مناقشات البرمجيات السحابية عادة بعدد المقاعد: كم شخصًا يحتاج إلى الترخيص؟ يظل السؤال مهمًا، لكنه لم يعد السؤال الوحيد عندما يتفاعل الوكلاء مع البرمجيات.</p>
+        <p>تُسعّر بعض المنتجات حسب الاستخدام، مثل الأرصدة أو الإجراءات أو المحادثات. وتسعّر منتجات أخرى حسب نتيجة محددة، أو تجمع الاشتراك مع الاستهلاك. تتعايش هذه النماذج مع تراخيص المستخدمين، ولم ينتصر نموذج واحد.</p>
+        <p>لنفترض مثالًا توضيحيًا: ١٠٠ مهمة عمل تنتج عنها ١٠٠٠ مرة استدعاء للأدوات، بما في ذلك إعادة المحاولة. يروي العقد الذي يحاسب على كل استدعاء قصة تكلفة مختلفة عن عقد يحاسب على كل مهمة مكتملة. ولا يخبرنا أي من الرقمين وحده إن كانت النتيجة مفيدة.</p>
+        <p>وقد تتوزع الفاتورة بين أكثر من مزود: تكلفة معالجة الوكيل من جهة، وتكلفة واجهة التطبيق أو معاملاته من جهة أخرى. لذلك يجب فهم الرحلة كاملة: ما الذي يُقاس؟ كيف تُحاسب إعادة المحاولة والإخفاقات؟ ما تعريف «النتيجة»؟ وأين تتراكم التكاليف؟</p>
+        <p>نرى هذا التنوع في السوق: تعرض <a href="https://www.salesforce.com/agentforce/pricing/" target="_blank" rel="noopener noreferrer">Salesforce خيارات للتراخيص والاستهلاك</a>، وتقيس <a href="https://azure.microsoft.com/en-us/pricing/details/copilot-studio/" target="_blank" rel="noopener noreferrer">Microsoft استخدام Copilot Studio بالأرصدة</a>، وتحدد <a href="https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-outcomes" target="_blank" rel="noopener noreferrer">Intercom نتائج معينة قابلة للفوترة</a>. تختلف الشروط وقد تتغير، وهي أمثلة لا دليل على اختفاء التسعير بالمقاعد. المصادر بالإنجليزية.</p>
+
+        <h3>على المؤسسة الاستعداد للراكب الجديد</h3>
+        <p>تفتح طرق الوصول الإضافية فرصًا جديدة ومسؤوليات جديدة. قبل توسيع وصول الوكلاء، أرى أن على المؤسسة الإجابة عن خمسة أسئلة عملية:</p>
+        <ol>
+          <li><strong>الهوية والتفويض:</strong> أي وكيل يتصرف، وبالنيابة عن من؟</li>
+          <li><strong>الصلاحيات:</strong> ما البيانات والإجراءات المسموح بها لهذه المهمة، وهل يمكن إلغاء الوصول؟</li>
+          <li><strong>الإشراف:</strong> ما القرارات التي تحتاج إلى موافقة إنسان، وكيف نقدم له السياق الكافي لمراجعة ذات معنى؟</li>
+          <li><strong>المساءلة:</strong> هل يمكن تتبع الطلب والإجراءات والنتائج والاستثناءات، وتصحيح أي تغيير غير مقصود؟</li>
+          <li><strong>التكلفة:</strong> ما الرسوم عبر المزودين، بما فيها إعادة المحاولة والعمل الفاشل، ومن يملك الميزانية؟</li>
+        </ol>
+        <p>يجب أن تتناسب الضوابط مع المخاطر: قراءة مستند عام ليست كتغيير سجل عميل أو الموافقة على دفعة مالية. ويجب فرض السياسات خارج منطق الوكيل؛ فطلب الالتزام من الذكاء الاصطناعي ليس بديلًا عن تطبيق الضوابط. تقدم <a href="https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems" target="_blank" rel="noopener noreferrer">مبادئ NIST المقترحة لهوية الوكلاء — بالإنجليزية</a> نقطة بداية مفيدة.</p>
+
+        <h3>استعد للرحلة، لا للعرض التوضيحي فقط</h3>
+        <p>لا أعتقد أن كل عقد برمجيات سيتحول إلى اشتراك للوكلاء، أو أن كل مهمة ينبغي أن تصبح مستقلة. لكنني أرى أن على المؤسسات الاستعداد لمزيد من تفاعلات الوكلاء وما قد يصاحبها من نماذج تجارية هجينة.</p>
+        <p>ابدأ بحالة استخدام محددة. ارسم خريطة الأنظمة والبيانات المعنية. امنح الوكيل الصلاحيات التي يحتاجها فقط. حدد متى يراجع الإنسان الإجراء. وقِس النتائج المفيدة إلى جانب عدد الاستدعاءات والتكلفة والإخفاقات والاستثناءات. ثم انقل هذه الحقائق إلى نقاش المعمارية والمشتريات التالي.</p>
+        <p><strong>ليست الفرصة في إبعاد الإنسان عن الرحلة، بل في منحه طرقًا أفضل لتوجيهها، من خلال برمجيات متاحة للوكلاء ومحكومة منذ التصميم.</strong></p>
+      </article>
+
+      <details class="credits">
+        <summary>3D model credits</summary>
+        <p>Car Concept by Eric Chadwick / Darmstadt Graphics Group, modified in the source presentation, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>; <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener noreferrer">original model</a>. <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar" target="_blank" rel="noopener noreferrer">Toy Car</a>, CC0. Rendering uses three.js under the MIT license. The 3D scene is conceptual, not a benchmark.</p>
+      </details>
+
+    </section>
+  </main>
+  <footer class="footer blog-footer"><span>© Ahmed Shokr</span><a href="/blog/">BACK TO THE BLOG</a></footer>
+</body>
+</html>
